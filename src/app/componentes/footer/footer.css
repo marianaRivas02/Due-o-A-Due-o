@@ -1,0 +1,68 @@
+.footer {
+  background: var(--azul-noche);
+  color: #fff;
+  margin-top: var(--espacio-xl);
+}
+
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-l);
+  padding-block: var(--espacio-l);
+}
+
+.etiqueta {
+  color: var(--naranja);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-top: 0.3rem;
+}
+
+.texto {
+  color: #aab4cc;
+  font-size: 0.8rem;
+  margin-top: 0.3rem;
+}
+
+.cta .boton {
+  min-width: 128px;
+  white-space: nowrap;
+}
+
+.pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espacio-s);
+  padding-block: var(--espacio-m);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #aab4cc;
+  font-size: 0.8rem;
+}
+
+.pie nav {
+  display: flex;
+  gap: var(--espacio-m);
+}
+
+.pie a {
+  text-decoration: none;
+}
+
+.pie a:hover {
+  color: var(--naranja);
+}
+
+@media (max-width: 640px) {
+  .cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

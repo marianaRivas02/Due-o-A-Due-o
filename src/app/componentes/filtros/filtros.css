@@ -1,0 +1,38 @@
+.filtros {
+  display: flex;
+  gap: 0.6rem;
+  overflow-x: auto; /* en celular se desliza de lado dentro de su caja */
+  padding: 0.3rem 0.2rem;
+  scrollbar-width: none;
+}
+
+.chip {
+  flex: none;
+  min-height: 34px;
+  padding: 0.3rem 0.95rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pill);
+  background: var(--superficie);
+  color: #4b5563;
+  font-size: 0.82rem;
+  font-weight: 500;
+  box-shadow: var(--sombra);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.chip:hover {
+  border-color: var(--azul-claro);
+}
+
+.chip.activo {
+  background: var(--azul-claro);
+  border-color: var(--azul-claro);
+  color: #fff;
+  font-weight: 600;
+}
+
+.chip:focus-visible {
+  outline: 3px solid var(--azul-claro);
+  outline-offset: 2px;
+}

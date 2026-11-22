@@ -1,1 +1,30 @@
-<p>tarjeta-propiedad works!</p>
+@let p = propiedad();
+<article class="tarjeta" [attr.aria-labelledby]="'titulo-' + p.id">
+  <div class="imagen">
+    <span class="badge" [class.venta]="p.operacion === 'venta'">{{ p.operacion }}</span>
+    @if (p.fotos.length > 0) {
+      <img [src]="p.fotos[0]" [alt]="'Foto de ' + p.titulo" class="portada" loading="lazy">
+    } @else {
+      <app-icono nombre="casa" [tamano]="52" />
+    }
+    @if (distanciaKm() !== null) {
+      <span class="distancia"><app-icono nombre="ubicacion" [tamano]="14" /> a {{ distanciaKm()!.toFixed(1) }} km</span>
+    }
+  </div>
+
+  <div class="cuerpo">
+    <p class="precio">{{ p.precio | precio: p.operacion }}</p>
+    <h3 [id]="'titulo-' + p.id">{{ p.titulo }}</h3>
+    <p class="ubicacion">{{ p.barrio }} - {{ p.ciudad }}, {{ p.departamento }}</p>
+
+    <ul class="datos" aria-label="Características">
+      <li><app-icono nombre="cama" [tamano]="16" /> {{ p.habitaciones }} Dorm.</li>
+      <li><app-icono nombre="bano" [tamano]="16" /> {{ p.banos }} Baños</li>
+      <li><app-icono nombre="area" [tamano]="16" /> {{ p.area }} m²</li>
+    </ul>
+
+    <a [routerLink]="['/propiedad', p.id]" class="boton boton-oscuro boton-ancho">
+      Ver detalle<span class="solo-lector"> de {{ p.titulo }}</span>
+    </a>
+  </div>
+</article>

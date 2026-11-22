@@ -1,0 +1,164 @@
+.navbar {
+  background: var(--azul-noche);
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-m);
+  min-height: 64px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-s);
+  font-weight: 800;
+  font-size: 1.15rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.marca-icono {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radio-s);
+  background: var(--naranja);
+}
+
+.naranja {
+  color: var(--naranja);
+}
+
+.menu {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-m);
+}
+
+.enlaces {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  gap: var(--espacio-s);
+}
+
+.enlaces a {
+  display: block;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radio-s);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+
+.enlaces a:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Enlace activo resaltado (routerLinkActive) */
+.enlaces a.activo {
+  background: var(--naranja);
+}
+
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-m);
+}
+
+.saludo {
+  font-size: 0.85rem;
+  color: #c7d0e6;
+  white-space: nowrap;
+}
+
+.enlace-sesion {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.enlace-sesion:hover {
+  color: var(--naranja);
+}
+
+.publicar {
+  min-height: 38px;
+  padding-inline: 1.1rem;
+  white-space: nowrap;
+}
+
+.hamburguesa {
+  display: none;
+  background: none;
+  border: 0;
+  color: #fff;
+  padding: var(--espacio-s);
+  cursor: pointer;
+}
+
+/* ===== Tableta y celular: menú hamburguesa ===== */
+@media (max-width: 1100px) {
+  .hamburguesa {
+    display: inline-flex;
+  }
+
+  .menu {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--espacio-m) var(--espacio-l) var(--espacio-l);
+    background: var(--azul-noche);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: var(--sombra-alta);
+  }
+
+  .menu.abierto {
+    display: flex;
+  }
+
+  .enlaces {
+    flex-direction: column;
+    margin: 0;
+  }
+
+  .enlaces a {
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+  }
+
+  .acciones {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .publicar {
+    flex: 1 1 100%;
+    min-height: 44px;
+  }
+}

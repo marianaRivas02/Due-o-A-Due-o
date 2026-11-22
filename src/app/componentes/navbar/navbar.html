@@ -1,1 +1,39 @@
-<p>navbar works!</p>
+<header class="navbar">
+  <div class="contenedor barra">
+    <a routerLink="/" class="marca" (click)="cerrarMenu()" aria-label="Dueño a Dueño, ir al inicio">
+      <span class="marca-icono"><app-icono nombre="logo" [tamano]="18" /></span>
+      <span>Dueño <span class="naranja">a Dueño</span></span>
+    </a>
+
+    <button type="button" class="hamburguesa" (click)="alternarMenu()"
+            [attr.aria-expanded]="menuAbierto()" aria-controls="menu-principal"
+            [attr.aria-label]="menuAbierto() ? 'Cerrar menú' : 'Abrir menú'">
+      <app-icono [nombre]="menuAbierto() ? 'cerrar' : 'menu'" [tamano]="24" />
+    </button>
+
+    <nav id="menu-principal" class="menu" [class.abierto]="menuAbierto()" aria-label="Menú principal">
+      <ul class="enlaces">
+        @for (enlace of enlaces; track enlace.ruta) {
+          <li>
+            <a [routerLink]="enlace.ruta" routerLinkActive="activo" ariaCurrentWhenActive="page"
+               [routerLinkActiveOptions]="{ exact: enlace.ruta === '/' }" (click)="cerrarMenu()">
+              {{ enlace.texto }}
+            </a>
+          </li>
+        }
+      </ul>
+
+      <div class="acciones">
+        @if (auth.sesion(); as sesion) {
+          <span class="saludo">Hola, {{ sesion.nombre.split(' ')[0] }}</span>
+          <button type="button" class="enlace-sesion" (click)="cerrarSesion()">
+            <app-icono nombre="salir" [tamano]="16" /> Salir
+          </button>
+        } @else {
+          <a routerLink="/login" class="enlace-sesion" (click)="cerrarMenu()">Ingresar</a>
+        }
+        <a routerLink="/publicar" class="boton boton-naranja publicar" (click)="cerrarMenu()">Publicar propiedad</a>
+      </div>
+    </nav>
+  </div>
+</header>

@@ -1,1 +1,19 @@
-<p>footer works!</p>
+<footer class="footer">
+  <section class="contenedor cta" aria-labelledby="cta-titulo">
+    <div>
+      <p class="etiqueta">¿Listo para publicar?</p>
+      <h2 id="cta-titulo">Publícalo sin intermediarios y llega directo al comprador</h2>
+      <p class="texto">Registra tu propiedad ahora y empieza a recibir ofertas directas hoy mismo.</p>
+    </div>
+    <a routerLink="/publicar" class="boton boton-naranja">Publicar ahora</a>
+  </section>
+
+  <div class="contenedor pie">
+    <p>© {{ anio }} Dueño a Dueño · Manizales, Caldas</p>
+    <nav aria-label="Enlaces del pie de página">
+      <a routerLink="/informativo">Cómo funciona</a>
+      <a routerLink="/informativo" fragment="planes">Planes</a>
+      <a routerLink="/soporte">Contacto</a>
+    </nav>
+  </div>
+</footer>
