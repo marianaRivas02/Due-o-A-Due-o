@@ -1,0 +1,27 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+  outline: none;
+}
+
+/* Enlace para personas que navegan con teclado: aparece al presionar Tab */
+.saltar {
+  position: absolute;
+  left: var(--espacio-m);
+  top: -60px;
+  z-index: 200;
+  padding: var(--espacio-s) var(--espacio-m);
+  background: var(--naranja);
+  color: #fff;
+  border-radius: var(--radio-s);
+  font-weight: 600;
+}
+
+.saltar:focus {
+  top: var(--espacio-s);
+}
