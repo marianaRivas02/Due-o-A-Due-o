@@ -1,1 +1,60 @@
-<p>buscar works!</p>
+<section class="cabecera-pagina" aria-labelledby="buscar-titulo">
+  <div class="contenedor">
+    <p class="etiqueta">Buscar</p>
+    <h1 id="buscar-titulo">Explora propiedades sin intermediarios</h1>
+    <div class="buscador">
+      <app-icono nombre="buscar" [tamano]="18" />
+      <label for="texto" class="solo-lector">Buscar por ciudad, barrio o tipo</label>
+      <input id="texto" type="search" [value]="texto()" (input)="actualizarTexto($event)"
+             placeholder="Ciudad, barrio, tipo de inmueble..." autocomplete="off">
+    </div>
+  </div>
+</section>
+
+<div class="contenedor diseno">
+  <div class="principal">
+    <app-filtros [seleccionado]="filtro()" (cambio)="cambiarFiltro($event)" />
+
+    <p class="conteo" aria-live="polite">
+      {{ resultados().length }} {{ resultados().length === 1 ? 'propiedad encontrada' : 'propiedades encontradas' }}
+      @if (ubicacion()) { · ordenadas por cercanía }
+    </p>
+
+    @if (resultados().length > 0) {
+      <div class="rejilla">
+        @for (r of resultados(); track r.propiedad.id) {
+          <app-tarjeta-propiedad [propiedad]="r.propiedad" [distanciaKm]="r.distanciaKm" />
+        }
+      </div>
+    } @else {
+      <p class="vacio">No encontramos propiedades con esa búsqueda. Prueba con otra ciudad o quita el filtro.</p>
+    }
+  </div>
+
+  <aside class="panel ubicacion" aria-labelledby="geo-titulo">
+    <h2 id="geo-titulo"><app-icono nombre="ubicacion" /> Cerca de ti</h2>
+    <p class="ayuda">Usamos tu ubicación para ordenar las propiedades por distancia. No la guardamos.</p>
+
+    @if (ubicacion(); as yo) {
+      @if (masCercana(); as cercana) {
+        <p class="alerta alerta-exito">
+          La más cercana es <strong>{{ cercana.propiedad.titulo }}</strong>,
+          en {{ cercana.propiedad.barrio }} ({{ cercana.propiedad.ciudad }}), a {{ cercana.distanciaKm?.toFixed(1) }} km.
+        </p>
+      }
+      <app-mapa [lat]="yo.lat" [lng]="yo.lng" titulo="Mapa con tu ubicación" />
+      <p class="ayuda">Precisión aproximada: {{ yo.precision.toFixed(0) }} metros.</p>
+      <button type="button" class="boton boton-claro boton-ancho" (click)="quitarUbicacion()">Quitar mi ubicación</button>
+    } @else {
+      <button type="button" class="boton boton-naranja boton-ancho" (click)="usarMiUbicacion()"
+              [disabled]="buscandoUbicacion()">
+        <app-icono nombre="ubicacion" [tamano]="18" />
+        {{ buscandoUbicacion() ? 'Buscando tu ubicación...' : 'Usar mi ubicación' }}
+      </button>
+    }
+
+    @if (errorUbicacion()) {
+      <p class="alerta alerta-error" role="alert">{{ errorUbicacion() }}</p>
+    }
+  </aside>
+</div>

@@ -1,1 +1,80 @@
-<p>detalle-propiedad works!</p>
+@if (propiedad(); as p) {
+  <section class="cabecera-pagina cabecera" aria-labelledby="detalle-titulo">
+    <div class="contenedor">
+      <span class="badge" [class.venta]="p.operacion === 'venta'">{{ p.operacion }}</span>
+      <h1 id="detalle-titulo">{{ p.titulo }}</h1>
+      <p><app-icono nombre="ubicacion" [tamano]="16" /> {{ p.barrio }} - {{ p.ciudad }}, {{ p.departamento }}</p>
+      <p class="precio">{{ p.precio | precio: p.operacion }}</p>
+    </div>
+  </section>
+
+  <div class="contenedor diseno">
+    <article class="principal">
+      @if (p.fotos.length > 0) {
+        <section class="galeria-fotos" aria-label="Galería de fotos">
+          <img class="foto-grande" [src]="p.fotos[fotoActual()]"
+               [alt]="'Foto ' + (fotoActual() + 1) + ' de ' + p.fotos.length + ': ' + p.titulo">
+          @if (p.fotos.length > 1) {
+            <ul class="miniaturas">
+              @for (foto of p.fotos; track $index) {
+                <li>
+                  <button type="button" (click)="fotoActual.set($index)" [class.activa]="$index === fotoActual()"
+                          [attr.aria-label]="'Ver foto ' + ($index + 1)" [attr.aria-pressed]="$index === fotoActual()">
+                    <img [src]="foto" alt="">
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+        </section>
+      } @else {
+        <div class="galeria" role="img" [attr.aria-label]="p.titulo + ' (sin fotos)'">
+          <app-icono nombre="casa" [tamano]="72" />
+          <span>Sin fotos</span>
+        </div>
+      }
+
+      <section class="panel">
+        <h2>Características</h2>
+        <ul class="datos">
+          <li><app-icono nombre="cama" /> <strong>{{ p.habitaciones }}</strong> dormitorios</li>
+          <li><app-icono nombre="bano" /> <strong>{{ p.banos }}</strong> baños</li>
+          <li><app-icono nombre="area" /> <strong>{{ p.area }}</strong> m²</li>
+          <li><app-icono nombre="casa" /> <strong class="capital">{{ p.tipo }}</strong></li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <h2>Descripción</h2>
+        <p>{{ p.descripcion }}</p>
+      </section>
+
+      <section class="panel">
+        <h2>Ubicación</h2>
+        <app-mapa [lat]="p.lat" [lng]="p.lng" [titulo]="'Mapa de ' + p.titulo" />
+      </section>
+    </article>
+
+    <aside class="panel contacto" aria-labelledby="contacto-titulo">
+      <h2 id="contacto-titulo">Habla directo con el dueño</h2>
+      <p class="ayuda">Sin comisión ni intermediarios.</p>
+      @if (auth.estaAutenticado()) {
+        <a class="boton boton-naranja boton-ancho" [href]="'mailto:' + p.propietario + '?subject=Interés en ' + p.titulo">
+          <app-icono nombre="correo" [tamano]="18" /> Contactar propietario
+        </a>
+        <p class="ayuda">Correo del dueño: {{ p.propietario }}</p>
+      } @else {
+        <p class="alerta alerta-info">Inicia sesión para ver los datos de contacto del dueño.</p>
+        <a routerLink="/login" [queryParams]="{ volver: '/propiedad/' + p.id }" class="boton boton-naranja boton-ancho">Iniciar sesión</a>
+        <a routerLink="/registro" class="boton boton-claro boton-ancho">Crear cuenta</a>
+      }
+      <a routerLink="/buscar" class="volver">← Volver a la búsqueda</a>
+    </aside>
+  </div>
+} @else {
+  <section class="contenedor no-existe">
+    <h1>Esta propiedad no existe</h1>
+    <p>Puede que el dueño la haya retirado.</p>
+    <a routerLink="/buscar" class="boton boton-naranja">Ver otras propiedades</a>
+  </section>
+}

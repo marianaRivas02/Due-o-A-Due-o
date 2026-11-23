@@ -1,0 +1,85 @@
+.buscador {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-s);
+  max-width: 600px;
+  margin: 1.2rem auto 0;
+  padding: 0 1rem;
+  background: #fff;
+  border-radius: var(--radio-pill);
+  color: var(--texto-suave);
+}
+
+.buscador input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  outline: 0;
+  color: var(--texto);
+}
+
+.buscador:focus-within {
+  outline: 3px solid var(--naranja);
+  outline-offset: 2px;
+}
+
+.diseno {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--espacio-l);
+  align-items: start;
+  margin-top: var(--espacio-l);
+}
+
+.conteo {
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  margin: var(--espacio-m) 0;
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--espacio-m);
+}
+
+.vacio {
+  padding: var(--espacio-l);
+  background: var(--superficie);
+  border-radius: var(--radio-m);
+  color: var(--texto-suave);
+}
+
+.ubicacion {
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-m);
+}
+
+.ubicacion h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-s);
+  font-size: 1.05rem;
+  color: var(--naranja);
+}
+
+.ayuda {
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 900px) {
+  .diseno {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* En celular el panel de ubicación va primero */
+  .ubicacion {
+    position: static;
+    order: -1;
+  }
+}

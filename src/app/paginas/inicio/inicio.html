@@ -1,1 +1,55 @@
-<p>inicio works!</p>
+<section class="hero" aria-labelledby="hero-titulo">
+  <div class="contenedor">
+    <p class="etiqueta">Hola, {{ saludo() }}</p>
+    <h1 id="hero-titulo">¿Qué estas buscando hoy?</h1>
+    <p class="subtitulo">Encuentra la propiedad ideal directamente del dueño. Sin comisión.</p>
+
+    <form class="buscador" role="search" (ngSubmit)="buscar()">
+      <app-icono nombre="buscar" [tamano]="18" />
+      <label for="busqueda" class="solo-lector">Buscar inmueble</label>
+      <input id="busqueda" type="search" [formControl]="busqueda" autocomplete="off"
+             placeholder="Ciudad, barrio, tipo de inmueble...">
+      <button type="submit" class="ir" aria-label="Buscar"><app-icono nombre="entrar" [tamano]="18" /></button>
+    </form>
+  </div>
+</section>
+
+<div class="franja-filtros">
+  <div class="contenedor">
+    <app-filtros [seleccionado]="filtro()" (cambio)="cambiarFiltro($event)" />
+  </div>
+</div>
+
+<div class="contenedor">
+  <section class="bloque" aria-labelledby="secciones-titulo">
+    <h2 id="secciones-titulo" class="titulo-seccion">Secciones principales</h2>
+    <ul class="secciones">
+      @for (seccion of secciones; track seccion.ruta) {
+        <li>
+          <a [routerLink]="seccion.ruta" class="seccion">
+            <span class="icono" [class]="seccion.color"><app-icono [nombre]="seccion.icono" /></span>
+            <span class="nombre">{{ seccion.titulo }}</span>
+            <span class="detalle">{{ seccion.texto }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="bloque destacadas" aria-labelledby="destacadas-titulo">
+    <div class="encabezado">
+      <h2 id="destacadas-titulo" class="titulo-seccion">Propiedades destacadas</h2>
+      <a routerLink="/buscar" class="ver-todas">Ver todas <app-icono nombre="flechas" [tamano]="14" /></a>
+    </div>
+
+    @if (destacadas().length > 0) {
+      <div class="rejilla">
+        @for (propiedad of destacadas(); track propiedad.id) {
+          <app-tarjeta-propiedad [propiedad]="propiedad" />
+        }
+      </div>
+    } @else {
+      <p class="vacio">No hay propiedades destacadas con este filtro. <a routerLink="/buscar">Busca en todas</a>.</p>
+    }
+  </section>
+</div>
