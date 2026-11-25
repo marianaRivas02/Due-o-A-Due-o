@@ -1,1 +1,67 @@
-<p>mi-cuenta works!</p>
+@if (auth.sesion(); as sesion) {
+  <section class="cabecera-pagina" aria-labelledby="cuenta-titulo">
+    <div class="contenedor">
+      <p class="etiqueta">Mi Cuenta</p>
+      <h1 id="cuenta-titulo">Hola, {{ sesion.nombre }}</h1>
+      <p>{{ sesion.rol === 'propietario' ? 'Panel del propietario' : 'Panel del comprador' }} · {{ sesion.email }}</p>
+    </div>
+  </section>
+
+  <div class="contenedor diseno">
+    <section class="publicaciones" aria-labelledby="mis-titulo">
+      <div class="encabezado">
+        <h2 id="mis-titulo" class="titulo-seccion">Mis publicaciones</h2>
+        <a routerLink="/publicar" class="boton boton-naranja">+ Nueva publicación</a>
+      </div>
+
+      @if (misPublicaciones().length > 0) {
+        <div class="rejilla">
+          @for (p of misPublicaciones(); track p.id) {
+            <app-tarjeta-propiedad [propiedad]="p" />
+          }
+        </div>
+      } @else {
+        <div class="panel vacio">
+          <app-icono nombre="casa" [tamano]="40" />
+          <p>Todavía no has publicado ningún inmueble.</p>
+          <a routerLink="/publicar" class="boton boton-oscuro">Publicar mi primer inmueble</a>
+        </div>
+      }
+    </section>
+
+    <aside class="lateral">
+      <section class="panel" aria-labelledby="perfil-titulo">
+        <h2 id="perfil-titulo">Mi perfil</h2>
+        <dl>
+          <dt>Nombre</dt><dd>{{ sesion.nombre }}</dd>
+          <dt>Correo</dt><dd>{{ sesion.email }}</dd>
+          <dt>Tipo de cuenta</dt><dd class="capital">{{ sesion.rol }}</dd>
+        </dl>
+        <button type="button" class="boton boton-claro boton-ancho" (click)="cerrarSesion()">
+          <app-icono nombre="salir" [tamano]="18" /> Cerrar sesión
+        </button>
+      </section>
+
+      <section class="panel" aria-labelledby="cookies-titulo">
+        <h2 id="cookies-titulo">Mis cookies</h2>
+        <p class="ayuda">Estas son las cookies que Dueño a Dueño guardó en este navegador:</p>
+        @if (listaCookies().length > 0) {
+          <ul class="cookies">
+            @for (c of listaCookies(); track c.nombre) {
+              <li><code>{{ c.nombre }}</code> <span>{{ c.valor }}</span></li>
+            }
+          </ul>
+        } @else {
+          <p class="ayuda"><em>No hay cookies guardadas.</em></p>
+        }
+        @if (mensajeCookies()) {
+          <p class="alerta alerta-exito" role="status">{{ mensajeCookies() }}</p>
+        }
+        <button type="button" class="boton boton-claro boton-ancho" (click)="borrarCookies()"
+                [disabled]="listaCookies().length === 0">
+          <app-icono nombre="papelera" [tamano]="18" /> Eliminar mis cookies
+        </button>
+      </section>
+    </aside>
+  </div>
+}

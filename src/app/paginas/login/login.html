@@ -1,1 +1,51 @@
-<p>login works!</p>
+<section class="pagina-form">
+  <div class="panel tarjeta-form">
+    <p class="etiqueta">Iniciar sesión</p>
+    <h1>Bienvenido de nuevo</h1>
+    <p class="intro">Ingresa para publicar, guardar propiedades y contactar dueños.</p>
+
+    @if (registrado()) {
+      <p class="alerta alerta-exito" role="status">¡Cuenta creada! Ahora inicia sesión con tu contraseña.</p>
+    }
+    @if (volver()) {
+      <p class="alerta alerta-info" role="status">Debes iniciar sesión para entrar a esa página.</p>
+    }
+    @if (errorCredenciales()) {
+      <p class="alerta alerta-error" role="alert">El correo o la contraseña no coinciden con ninguna cuenta registrada.</p>
+    }
+
+    <form class="formulario" [formGroup]="form" (ngSubmit)="ingresar()" novalidate>
+      <div class="campo">
+        <label for="login-email">Correo electrónico</label>
+        <input id="login-email" type="email" formControlName="email" autocomplete="username" inputmode="email"
+               [attr.aria-invalid]="invalido('email')" aria-describedby="login-email-error">
+        <span id="login-email-error" class="error" aria-live="polite">
+          @if (invalido('email')) {
+            @if (form.controls.email.hasError('required')) { Escribe tu correo. }
+            @else { Escribe un correo válido. }
+          }
+        </span>
+      </div>
+
+      <div class="campo">
+        <label for="login-clave">Contraseña</label>
+        <input id="login-clave" type="password" formControlName="clave" autocomplete="current-password"
+               [attr.aria-invalid]="invalido('clave')" aria-describedby="login-clave-error">
+        <span id="login-clave-error" class="error" aria-live="polite">
+          @if (invalido('clave')) { Escribe tu contraseña. }
+        </span>
+      </div>
+
+      <label class="casilla">
+        <input type="checkbox" formControlName="recordar">
+        <span>Recordar mi correo en este navegador (guarda una cookie por 30 días)</span>
+      </label>
+
+      <button type="submit" class="boton boton-naranja boton-ancho" [disabled]="form.invalid || enviando()">
+        {{ enviando() ? 'Ingresando...' : 'Iniciar sesión' }}
+      </button>
+    </form>
+
+    <p class="cambio">¿No tienes cuenta? <a routerLink="/registro">Crea una gratis</a></p>
+  </div>
+</section>

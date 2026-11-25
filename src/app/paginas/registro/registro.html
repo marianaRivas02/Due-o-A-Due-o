@@ -1,1 +1,149 @@
-<p>registro works!</p>
+<section class="pagina-form">
+  <div class="panel tarjeta-form">
+    <p class="etiqueta">Crear cuenta</p>
+    <h1>Únete a Dueño a Dueño</h1>
+    <p class="intro">Publica o encuentra inmuebles sin pagar comisión.</p>
+
+    @if (errorGeneral()) {
+      <p class="alerta alerta-error" role="alert">{{ errorGeneral() }}</p>
+    }
+
+    <form class="formulario" [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+      <!-- Nombre -->
+      <div class="campo">
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" type="text" formControlName="nombre" autocomplete="name"
+               [attr.aria-invalid]="invalido('nombre')" aria-describedby="nombre-error">
+        <span id="nombre-error" class="error" aria-live="polite">
+          @if (invalido('nombre')) {
+            @if (form.controls.nombre.hasError('required')) {
+              El nombre es obligatorio
+            } @else if (form.controls.nombre.hasError('minlength')) {
+              Mínimo 3 letras (llevas {{ form.controls.nombre.errors?.['minlength'].actualLength }})
+            } @else if (form.controls.nombre.hasError('maxlength')) {
+              Máximo 40 letras
+            }
+          }
+        </span>
+      </div>
+
+      <!-- Correo (con validador asíncrono) -->
+      <div class="campo">
+        <label for="email">Correo electrónico</label>
+        <input id="email" type="email" formControlName="email" autocomplete="email" inputmode="email"
+               [attr.aria-invalid]="invalido('email')" aria-describedby="email-error">
+        <span id="email-error" class="error" aria-live="polite">
+          @if (form.controls.email.pending) {
+            <span class="info">Verificando correo…</span>
+          } @else if (invalido('email')) {
+            @if (form.controls.email.hasError('required')) {
+              El correo es obligatorio
+            } @else if (form.controls.email.hasError('email')) {
+              Escribe un correo válido, como ana&#64;correo.com
+            } @else if (form.controls.email.hasError('correoUsado')) {
+              Ese correo ya está registrado
+            }
+          }
+        </span>
+      </div>
+
+      <!-- Teléfono -->
+      <div class="campo">
+        <label for="telefono">Teléfono</label>
+        <input id="telefono" type="tel" formControlName="telefono" autocomplete="tel" inputmode="numeric"
+               placeholder="3001234567" [attr.aria-invalid]="invalido('telefono')" aria-describedby="telefono-error">
+        <span id="telefono-error" class="error" aria-live="polite">
+          @if (invalido('telefono')) {
+            @if (form.controls.telefono.hasError('required')) {
+              El teléfono es obligatorio
+            } @else if (form.controls.telefono.hasError('pattern')) {
+              Deben ser 10 dígitos, sin espacios ni guiones
+            }
+          }
+        </span>
+      </div>
+
+      <div class="fila-campos">
+        <!-- Edad -->
+        <div class="campo">
+          <label for="edad">Edad</label>
+          <input id="edad" type="number" formControlName="edad" min="18" max="99" inputmode="numeric"
+                 [attr.aria-invalid]="invalido('edad')" aria-describedby="edad-error">
+          <span id="edad-error" class="error" aria-live="polite">
+            @if (invalido('edad')) {
+              @if (form.controls.edad.hasError('required')) {
+                La edad es obligatoria
+              } @else if (form.controls.edad.hasError('min')) {
+                Debes ser mayor de edad
+              } @else if (form.controls.edad.hasError('max')) {
+                La edad máxima es 99
+              }
+            }
+          </span>
+        </div>
+
+        <!-- Rol -->
+        <fieldset class="campo opciones">
+          <legend class="rotulo">Quiero</legend>
+          <label class="casilla"><input type="radio" formControlName="rol" value="propietario"> Publicar mi inmueble</label>
+          <label class="casilla"><input type="radio" formControlName="rol" value="comprador"> Buscar un inmueble</label>
+        </fieldset>
+      </div>
+
+      <!-- Contraseña (con validador propio claveSegura) -->
+      <div class="campo">
+        <label for="clave">Contraseña</label>
+        <input id="clave" type="password" formControlName="clave" autocomplete="new-password"
+               [attr.aria-invalid]="invalido('clave')" aria-describedby="clave-ayuda clave-error">
+        <span id="clave-ayuda" class="ayuda">Mínimo 8 caracteres, con una mayúscula y un número.</span>
+        <span id="clave-error" class="error" aria-live="polite">
+          @if (invalido('clave')) {
+            @if (form.controls.clave.hasError('required')) {
+              La contraseña es obligatoria
+            } @else if (form.controls.clave.hasError('minlength')) {
+              Mínimo 8 caracteres
+            } @else if (form.controls.clave.hasError('claveSegura')) {
+              Falta:
+              @if (form.controls.clave.errors?.['claveSegura'].faltaMayuscula) { una mayúscula }
+              @if (form.controls.clave.errors?.['claveSegura'].faltaNumero) { un número }
+            }
+          }
+        </span>
+      </div>
+
+      <!-- Confirmar (validador de grupo coinciden) -->
+      <div class="campo">
+        <label for="confirmar">Confirmar contraseña</label>
+        <input id="confirmar" type="password" formControlName="confirmar" autocomplete="new-password"
+               [class.no-coincide]="form.hasError('noCoinciden')"
+               [attr.aria-invalid]="invalido('confirmar') || noCoinciden()" aria-describedby="confirmar-error">
+        <span id="confirmar-error" class="error" aria-live="polite">
+          @if (invalido('confirmar')) {
+            Repite la contraseña
+          } @else if (noCoinciden()) {
+            Las contraseñas no coinciden
+          }
+        </span>
+      </div>
+
+      <!-- Términos -->
+      <div class="campo">
+        <label class="casilla">
+          <input type="checkbox" formControlName="terminos" aria-describedby="terminos-error">
+          <span>Acepto los <a routerLink="/soporte">términos y condiciones</a> y la política de privacidad.</span>
+        </label>
+        <span id="terminos-error" class="error" aria-live="polite">
+          @if (invalido('terminos')) { Debes aceptar los términos }
+        </span>
+      </div>
+
+      <!-- La rúbrica pide el botón deshabilitado mientras el formulario sea inválido -->
+      <button type="submit" class="boton boton-naranja boton-ancho"
+              [disabled]="form.invalid || form.pending || enviando()">
+        {{ enviando() ? 'Creando cuenta...' : 'Crear cuenta' }}
+      </button>
+    </form>
+
+    <p class="cambio">¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a></p>
+  </div>
+</section>
