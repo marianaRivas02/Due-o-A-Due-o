@@ -1,97 +1,62 @@
-import { DOCUMENT } from '@angular/common';
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable } from '@angular/core';
+import { Coordenadas } from '../modelos/ubicacion';
 
-export type Consentimiento = 'aceptado' | 'rechazado';
-
-export interface CookieGuardada {
-  nombre: string;
-  valor: string;
-}
-
-/** Nombres de todas las cookies que usa la página (en un solo lugar). */
-export const COOKIES = {
-  consentimiento: 'dad_consentimiento',
-  filtro: 'dad_filtro',
-  recordarUsuario: 'dad_recordar',
-} as const;
+const RADIO_TIERRA_KM = 6371;
 
 /**
- * Servicio para guardar, leer y eliminar cookies.
- * Usa document.cookie, igual que en la clase de Web Storage.
+ * Servicio que usa la API de Geolocalización del navegador.
+ * Convierte getCurrentPosition (que usa callbacks) en una promesa
+ * y traduce los errores 1, 2 y 3 a mensajes claros.
  */
 @Injectable({ providedIn: 'root' })
-export class Cookies {
-  private readonly documento = inject(DOCUMENT);
+export class Geolocalizacion {
+  private readonly opciones: PositionOptions = {
+    enableHighAccuracy: true, // usa el GPS si existe
+    timeout: 10000, // máximo 10 segundos
+    maximumAge: 60000, // acepta una ubicación de hace menos de 1 minuto
+  };
 
-  /** null = la persona todavía no ha respondido el banner. */
-  readonly consentimiento = signal<Consentimiento | null>(this.leerConsentimiento());
-
-  guardar(nombre: string, valor: string, dias: number): void {
-    const segundos = dias * 24 * 60 * 60;
-    this.documento.cookie =
-      `${nombre}=${encodeURIComponent(valor)}; max-age=${segundos}; path=/; SameSite=Lax`;
-  }
-
-  leer(nombre: string): string | null {
-    const pares = this.documento.cookie ? this.documento.cookie.split('; ') : [];
-    for (const par of pares) {
-      const [clave, ...resto] = par.split('=');
-      if (clave === nombre) {
-        return decodeURIComponent(resto.join('='));
+  obtenerUbicacion(): Promise<Coordenadas> {
+    return new Promise((resolve, reject) => {
+      if (!('geolocation' in navigator)) {
+        reject(new Error('Tu navegador no permite obtener la ubicación.'));
+        return;
       }
+
+      navigator.geolocation.getCurrentPosition(
+        (posicion) =>
+          resolve({
+            lat: posicion.coords.latitude,
+            lng: posicion.coords.longitude,
+            precision: posicion.coords.accuracy,
+          }),
+        (error) => reject(new Error(this.mensajeDeError(error))),
+        this.opciones,
+      );
+    });
+  }
+
+  /** Distancia en kilómetros entre dos puntos (fórmula de Haversine). */
+  distanciaKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
+    const radianes = (grados: number) => (grados * Math.PI) / 180;
+    const dLat = radianes(b.lat - a.lat);
+    const dLng = radianes(b.lng - a.lng);
+    const h =
+      Math.sin(dLat / 2) ** 2 +
+      Math.cos(radianes(a.lat)) * Math.cos(radianes(b.lat)) * Math.sin(dLng / 2) ** 2;
+    return 2 * RADIO_TIERRA_KM * Math.asin(Math.sqrt(h));
+  }
+
+  private mensajeDeError(error: GeolocationPositionError): string {
+    switch (error.code) {
+      case error.PERMISSION_DENIED: // 1
+        return 'No diste permiso para usar tu ubicación. Puedes activarlo en el candado de la barra de direcciones.';
+      case error.POSITION_UNAVAILABLE: // 2
+        return 'No pudimos encontrar tu ubicación. Revisa que el GPS o el wifi estén activos.';
+      case error.TIMEOUT: // 3
+        return 'Se demoró demasiado en encontrar tu ubicación. Inténtalo de nuevo.';
+      default:
+        return 'Ocurrió un error al obtener tu ubicación.';
     }
-    return null;
-  }
-
-  /** Para borrar una cookie se vuelve a escribir con max-age=0. */
-  eliminar(nombre: string): void {
-    this.documento.cookie = `${nombre}=; max-age=0; path=/; SameSite=Lax`;
-  }
-
-  /** Lista las cookies propias de la página con su valor (se muestra en Mi Cuenta). */
-  listarPropias(): CookieGuardada[] {
-    const lista: CookieGuardada[] = [];
-    for (const nombre of Object.values(COOKIES)) {
-      const valor = this.leer(nombre);
-      if (valor !== null) {
-        lista.push({ nombre, valor });
-      }
-    }
-    return lista;
-  }
-
-  aceptar(): void {
-    this.guardar(COOKIES.consentimiento, 'aceptado', 365);
-    this.consentimiento.set('aceptado');
-  }
-
-  /** Si rechaza, se guarda la respuesta y se borran las cookies de preferencias. */
-  rechazar(): void {
-    this.guardar(COOKIES.consentimiento, 'rechazado', 365);
-    this.eliminar(COOKIES.filtro);
-    this.eliminar(COOKIES.recordarUsuario);
-    this.consentimiento.set('rechazado');
-  }
-
-  /** Borra todas las cookies de la página y vuelve a mostrar el banner. */
-  eliminarTodas(): void {
-    Object.values(COOKIES).forEach((nombre) => this.eliminar(nombre));
-    this.consentimiento.set(null);
-  }
-
-  /** Guarda una preferencia solo si la persona aceptó las cookies. */
-  guardarPreferencia(nombre: string, valor: string): void {
-    if (this.puedeGuardarPreferencias()) {
-      this.guardar(nombre, valor, 180);
-    }
-  }
-
-  puedeGuardarPreferencias(): boolean {
-    return this.consentimiento() === 'aceptado';
-  }
-
-  private leerConsentimiento(): Consentimiento | null {
-    const valor = this.leer(COOKIES.consentimiento);
-    return valor === 'aceptado' || valor === 'rechazado' ? valor : null;
   }
 }
