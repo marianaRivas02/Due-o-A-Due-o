@@ -1,0 +1,125 @@
+.bloque {
+  margin-top: 2rem;
+}
+
+.pasos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--espacio-m);
+}
+
+.pasos li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-s);
+  color: var(--naranja);
+}
+
+.pasos h3 {
+  color: var(--texto);
+  font-size: 1rem;
+}
+
+.pasos p {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.numero {
+  position: absolute;
+  top: var(--espacio-m);
+  right: var(--espacio-m);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--borde);
+}
+
+.planes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--espacio-m);
+}
+
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-s);
+  border: 2px solid transparent;
+}
+
+.plan.recomendado {
+  border-color: var(--naranja);
+}
+
+.sello {
+  position: absolute;
+  top: -12px;
+  right: var(--espacio-m);
+  padding: 0.1rem 0.6rem;
+  border-radius: var(--radio-pill);
+  background: var(--naranja);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.precio {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--azul-marca);
+}
+
+.plan ul {
+  list-style: none;
+  margin: 0 0 var(--espacio-m);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-s);
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.plan li {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-s);
+}
+
+.plan li app-icono {
+  color: var(--verde);
+}
+
+.plan .boton {
+  margin-top: auto;
+}
+
+.faq {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-s);
+}
+
+summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+details p {
+  color: var(--texto-suave);
+  margin-top: var(--espacio-s);
+}
+
+.nosotros h2 {
+  font-size: 1.15rem;
+  margin-bottom: var(--espacio-s);
+}
+
+.nosotros p {
+  color: var(--texto-suave);
+}

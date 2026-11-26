@@ -1,0 +1,232 @@
+.contenido {
+  max-width: 900px;
+  margin-top: var(--espacio-l);
+}
+
+.grupo {
+  border: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-m);
+}
+
+legend {
+  float: left; /* hace que el legend quede dentro del panel */
+  width: 100%;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: var(--espacio-s);
+}
+
+.error:empty {
+  display: none;
+}
+
+.ayuda {
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+}
+
+/* ===== Zona para soltar archivos ===== */
+.zona {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-s);
+  padding: var(--espacio-xl) var(--espacio-m);
+  border: 2px dashed #b8c2d6;
+  border-radius: var(--radio-m);
+  background: var(--fondo);
+  color: var(--texto-suave);
+  text-align: center;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+/* Retroalimentación visual mientras se arrastra encima */
+.zona.activa {
+  border-color: var(--naranja);
+  background: var(--naranja-suave);
+  color: var(--naranja);
+}
+
+.zona label {
+  cursor: pointer;
+}
+
+.zona:focus-within label {
+  outline: 3px solid var(--azul-claro);
+  outline-offset: 2px;
+}
+
+/* ===== Fotos ordenables ===== */
+.fotos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-m);
+}
+
+.foto {
+  position: relative;
+  width: 150px;
+  border-radius: var(--radio-s);
+  overflow: hidden;
+  background: var(--superficie);
+  box-shadow: var(--sombra);
+  cursor: grab;
+  touch-action: none;
+}
+
+.foto img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.portada {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  background: var(--naranja);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.controles {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25rem 0.35rem;
+}
+
+.controles button {
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: var(--radio-s);
+  background: none;
+  color: var(--texto-suave);
+  cursor: pointer;
+}
+
+.controles button:hover:not(:disabled) {
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+.controles button:disabled {
+  opacity: 0.3;
+}
+
+.agarre {
+  color: var(--texto-suave);
+}
+
+/* Clases que pone Angular CDK mientras se arrastra */
+.foto.cdk-drag-preview {
+  box-shadow: var(--sombra-alta);
+  transform: rotate(2deg);
+}
+
+.foto.cdk-drag-placeholder {
+  opacity: 0.35;
+  outline: 2px dashed var(--naranja);
+}
+
+.fotos.cdk-drop-list-dragging .foto:not(.cdk-drag-placeholder) {
+  transition: transform 0.2s;
+}
+
+/* ===== Planes ===== */
+.planes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--espacio-m);
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: var(--espacio-m);
+  border: 2px solid var(--borde);
+  border-radius: var(--radio-m);
+  cursor: pointer;
+}
+
+.plan input {
+  accent-color: var(--naranja);
+  width: 18px;
+  height: 18px;
+}
+
+.plan.elegido {
+  border-color: var(--naranja);
+  background: var(--naranja-suave);
+}
+
+.plan:focus-within {
+  outline: 3px solid var(--azul-claro);
+  outline-offset: 2px;
+}
+
+.plan-nombre {
+  font-weight: 700;
+}
+
+.plan-precio {
+  color: var(--naranja);
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.enviar {
+  align-self: flex-end;
+  min-width: 220px;
+}
+
+/* ===== Confirmación ===== */
+.confirmacion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-m);
+  text-align: center;
+  padding: var(--espacio-xl);
+}
+
+.check {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--verde-suave);
+  color: var(--verde);
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espacio-s);
+}
+
+@media (max-width: 640px) {
+  .foto {
+    width: calc(50% - var(--espacio-m) / 2);
+  }
+
+  .enviar {
+    width: 100%;
+  }
+}

@@ -1,1 +1,63 @@
-<p>informativo works!</p>
+<section class="cabecera-pagina" aria-labelledby="info-titulo">
+  <div class="contenedor">
+    <p class="etiqueta">Informativo</p>
+    <h1 id="info-titulo">Todo lo que necesitas saber</h1>
+    <p>Cómo funciona Dueño a Dueño, cuánto cuesta y respuestas a las dudas más comunes.</p>
+  </div>
+</section>
+
+<div class="contenedor">
+  <section class="bloque" aria-labelledby="como-titulo">
+    <h2 id="como-titulo" class="titulo-seccion">Cómo funciona</h2>
+    <ol class="pasos">
+      @for (paso of pasos; track paso.titulo; let i = $index) {
+        <li class="panel">
+          <span class="numero">{{ i + 1 }}</span>
+          <app-icono [nombre]="paso.icono" [tamano]="28" />
+          <h3>{{ paso.titulo }}</h3>
+          <p>{{ paso.texto }}</p>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <section id="planes" class="bloque" aria-labelledby="planes-titulo">
+    <h2 id="planes-titulo" class="titulo-seccion">Planes y precios</h2>
+    <div class="planes">
+      @for (plan of planes; track plan.nombre) {
+        <article class="panel plan" [class.recomendado]="plan.recomendado">
+          @if (plan.recomendado) { <span class="sello">Recomendado</span> }
+          <h3>{{ plan.nombre }}</h3>
+          <p class="precio">{{ plan.precio }}</p>
+          <ul>
+            @for (beneficio of plan.beneficios; track beneficio) {
+              <li><app-icono nombre="check" [tamano]="16" /> {{ beneficio }}</li>
+            }
+          </ul>
+          <a routerLink="/publicar" class="boton boton-ancho" [class.boton-naranja]="plan.recomendado"
+             [class.boton-claro]="!plan.recomendado">Elegir {{ plan.nombre }}</a>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="bloque" aria-labelledby="faq-titulo">
+    <h2 id="faq-titulo" class="titulo-seccion">Preguntas frecuentes</h2>
+    <div class="faq">
+      @for (p of preguntas; track p.pregunta) {
+        <details class="panel">
+          <summary>{{ p.pregunta }}</summary>
+          <p>{{ p.respuesta }}</p>
+        </details>
+      }
+    </div>
+  </section>
+
+  <section class="bloque panel nosotros" aria-labelledby="nosotros-titulo">
+    <h2 id="nosotros-titulo">Nosotros</h2>
+    <p>
+      Dueño a Dueño nace en Manizales para que comprar, vender o arrendar sea más justo:
+      sin intermediarios que encarecen el proceso y con información clara para ambas partes.
+    </p>
+  </section>
+</div>
