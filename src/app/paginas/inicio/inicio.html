@@ -4,10 +4,10 @@
     <h1 id="hero-titulo">¿Qué estas buscando hoy?</h1>
     <p class="subtitulo">Encuentra la propiedad ideal directamente del dueño. Sin comisión.</p>
 
-    <form class="buscador" role="search" (ngSubmit)="buscar()">
+    <form class="buscador" role="search" [formGroup]="buscador" (ngSubmit)="buscar()">
       <app-icono nombre="buscar" [tamano]="18" />
       <label for="busqueda" class="solo-lector">Buscar inmueble</label>
-      <input id="busqueda" type="search" [formControl]="busqueda" autocomplete="off"
+      <input id="busqueda" type="search" formControlName="texto" autocomplete="off"
              placeholder="Ciudad, barrio, tipo de inmueble...">
       <button type="submit" class="ir" aria-label="Buscar"><app-icono nombre="entrar" [tamano]="18" /></button>
     </form>

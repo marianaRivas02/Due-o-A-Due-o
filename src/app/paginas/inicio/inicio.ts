@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Filtros } from '../../componentes/filtros/filtros';
 import { Icono, NombreIcono } from '../../componentes/icono/icono';
@@ -29,7 +29,9 @@ export class Inicio {
   private readonly router = inject(Router);
   protected readonly auth = inject(Auth);
 
-  protected readonly busqueda = new FormControl('', { nonNullable: true });
+protected readonly buscador = new FormGroup({
+  texto: new FormControl('', { nonNullable: true }),
+});
 
   /** El filtro empieza con el que quedó guardado en la cookie (si existe). */
   protected readonly filtro = signal<Filtro>(this.filtroGuardado());
@@ -57,7 +59,7 @@ export class Inicio {
   }
 
   buscar(): void {
-    const texto = this.busqueda.value.trim();
+    const texto = this.buscador.controls.texto.value.trim();
     this.router.navigate(['/buscar'], { queryParams: texto ? { q: texto } : {} });
   }
 
