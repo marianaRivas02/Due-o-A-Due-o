@@ -17,31 +17,31 @@ const PROPIEDADES_BASE: Propiedad[] = [
     id: 1, titulo: 'Apartamento Moderno', tipo: 'apartamento', operacion: 'arriendo', precio: 2400000,
     barrio: 'San Jorge', ciudad: 'Manizales', departamento: 'Caldas', habitaciones: 3, banos: 2, area: 85,
     descripcion: 'Apartamento iluminado, cerca a centros comerciales y transporte público. Incluye parqueadero cubierto.',
-    lat: 5.0563, lng: -75.4851, destacada: true, plan: 'destacado', propietario: 'laura@correo.com', fotos: [],
+    lat: 5.0563, lng: -75.4851, destacada: true, plan: 'destacado', propietario: 'laura@correo.com', fotos: ['/propiedades/apartamento-moderno.jpg'],
   },
   {
     id: 2, titulo: 'Casa Campestre Con Piscina', tipo: 'casa', operacion: 'venta', precio: 1200000000,
     barrio: 'La Florida', ciudad: 'Villamaría', departamento: 'Caldas', habitaciones: 4, banos: 4, area: 250,
     descripcion: 'Casa campestre con piscina, zona BBQ y vista a la montaña. Ideal para familias grandes.',
-    lat: 5.0349, lng: -75.4985, destacada: true, plan: 'premium', propietario: 'carlos@correo.com', fotos: [],
+    lat: 5.0349, lng: -75.4985, destacada: true, plan: 'premium', propietario: 'carlos@correo.com', fotos: ['/propiedades/casa-campestre.jpg'],
   },
   {
     id: 3, titulo: 'Apartamento amoblado. Vista panoramica', tipo: 'apartamento', operacion: 'arriendo', precio: 3100000,
     barrio: 'La Francia', ciudad: 'Manizales', departamento: 'Caldas', habitaciones: 2, banos: 2, area: 110,
     descripcion: 'Totalmente amoblado, con balcón y vista panorámica a la ciudad. Edificio con portería 24 horas.',
-    lat: 5.0567, lng: -75.4808, destacada: true, plan: 'destacado', propietario: 'sofia@correo.com', fotos: [],
+    lat: 5.0567, lng: -75.4808, destacada: true, plan: 'destacado', propietario: 'sofia@correo.com', fotos: ['/propiedades/apartamento-amoblado.jpg'],
   },
   {
     id: 4, titulo: 'Local comercial esquinero', tipo: 'local', operacion: 'arriendo', precio: 1800000,
     barrio: 'Centro', ciudad: 'Manizales', departamento: 'Caldas', habitaciones: 0, banos: 1, area: 60,
     descripcion: 'Local esquinero sobre vía principal, con alto flujo peatonal.',
-    lat: 5.0689, lng: -75.5174, destacada: false, plan: 'basico', propietario: 'andres@correo.com', fotos: [],
+    lat: 5.0689, lng: -75.5174, destacada: false, plan: 'basico', propietario: 'andres@correo.com', fotos: ['/propiedades/local-comercial.jpg'],
   },
   {
     id: 5, titulo: 'Casa familiar con patio', tipo: 'casa', operacion: 'venta', precio: 480000000,
     barrio: 'Chipre', ciudad: 'Manizales', departamento: 'Caldas', habitaciones: 3, banos: 2, area: 140,
     descripcion: 'Casa de dos pisos con patio, a pocas cuadras del monumento Los Colonizadores.',
-    lat: 5.0731, lng: -75.5266, destacada: false, plan: 'basico', propietario: 'laura@correo.com', fotos: [],
+    lat: 5.0731, lng: -75.5266, destacada: false, plan: 'basico', propietario: 'laura@correo.com', fotos: ['/propiedades/casa-familiar.jpg'],
   },
   {
     id: 6, titulo: 'Apartaestudio cerca a universidades', tipo: 'apartamento', operacion: 'arriendo', precio: 1100000,
@@ -53,7 +53,7 @@ const PROPIEDADES_BASE: Propiedad[] = [
     id: 7, titulo: 'Apartamento en conjunto cerrado', tipo: 'apartamento', operacion: 'venta', precio: 350000000,
     barrio: 'Los Cerezos', ciudad: 'Chinchiná', departamento: 'Caldas', habitaciones: 3, banos: 2, area: 72,
     descripcion: 'Conjunto con zonas verdes, gimnasio y salón social.',
-    lat: 4.9851, lng: -75.6071, destacada: false, plan: 'basico', propietario: 'sofia@correo.com', fotos: [],
+    lat: 4.9851, lng: -75.6071, destacada: false, plan: 'basico', propietario: 'sofia@correo.com', fotos: ['/propiedades/apartamento-conjunto.jpg'],
   },
 ];
 
