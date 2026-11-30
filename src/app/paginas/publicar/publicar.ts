@@ -56,7 +56,7 @@ export class Publicar {
     plan: ['basico' as Plan, Validators.required],
   });
 
-  // ----- Drag and drop de fotos -----
+  // Drag and drop de fotos 
   protected readonly fotos = signal<FotoSubida[]>([]);
   protected readonly arrastrandoArchivo = signal(false);
   protected readonly avisoFotos = signal('');

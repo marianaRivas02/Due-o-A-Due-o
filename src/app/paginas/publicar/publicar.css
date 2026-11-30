@@ -59,7 +59,7 @@ legend {
   outline-offset: 2px;
 }
 
-/* ===== Fotos ordenables ===== */
+/* Fotos ordenables  */
 .fotos {
   list-style: none;
   margin: 0;
@@ -146,7 +146,7 @@ legend {
   transition: transform 0.2s;
 }
 
-/* ===== Planes ===== */
+/* Planes */
 .planes {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));

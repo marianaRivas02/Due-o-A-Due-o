@@ -1,15 +1,14 @@
 # Dueño a Dueño
 
 Plataforma para comprar, vender o arrendar inmuebles en Manizales y Caldas **directamente con el dueño, sin intermediarios ni comisión**.
-Proyecto final de Técnicas de Programación Frontend, hecho en **Angular 22**.
+Proyecto final de Técnicas de Programación Frontend, hecho en **Angular 21**.
 
 ## Integrantes
 
 | Nombre | Usuario de GitHub |
 |---|---|
-| Mariana Rivas Clavijo | _(completar)_ |
-| _(completar)_ | _(completar)_ |
-| _(completar)_ | _(completar)_ |
+| Mariana Rivas Clavijo | marianaRivas02 |
+| Alejandro Giraldo Pareja | alejandro132005 |
 
 ## Cómo ejecutarlo
 

@@ -60,7 +60,8 @@ export class Login implements OnInit {
       return;
     }
     // Solo se permite volver a rutas internas (empiezan con "/").
-    const destino = this.volver().startsWith('/') ? this.volver() : '/mi-cuenta';
+    const volver = this.volver() ?? ''; // si la URL no trae ?volver=, llega vacío
+    const destino = volver.startsWith('/') ? volver : '/mi-cuenta';
     this.router.navigateByUrl(destino);
   }
 }
