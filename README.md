@@ -73,31 +73,3 @@ src/app/
 ├── app.routes.ts    rutas
 └── app.config.ts    router con withComponentInputBinding y scroll arriba al cambiar de página
 ```
-
-## Guía rápida para la sustentación
-
-**¿Cómo funciona el registro?** Igual que en el Laboratorio guiado de formularios. El formulario vive en `registro.ts` con `FormBuilder`; cada campo es `[valorInicial, reglas]`. El método `invalido(campo)` devuelve true si el campo tiene error **y** ya fue tocado, y el HTML muestra un mensaje por cada regla con `@if / @else if`. Los colores del borde salen solos de las clases que pone Angular (`ng-invalid`, `ng-valid`, `ng-touched`, `ng-pending`) en `src/styles.css`.
-Hay cuatro tipos de reglas:
-- **Incluidas en Angular**: `required`, `minLength`, `email`, `pattern`, `min`, `max`, `requiredTrue`.
-- **Propia**: `claveSegura()` revisa mayúscula y número.
-- **Entre campos**: `coinciden('clave', 'confirmar')` va en el segundo argumento de `fb.group` y su error queda en `form.errors`. Por eso el campo Confirmar se pinta con `[class.no-coincide]`.
-- **Asíncrona**: `correoDisponible()` espera 0,8 s (como un servidor) y revisa si el correo ya está registrado. Mientras tanto el campo está `pending` y dice "Verificando correo…".
-
-Diferencia con el laboratorio: allá el botón siempre está activo, pero **la rúbrica pide el botón deshabilitado si el formulario es inválido**, por eso aquí se usa `[disabled]="form.invalid || form.pending"`.
-
-**¿Cómo funciona el guard?** `authGuard` pregunta a `Auth` si hay sesión. Si no hay, devuelve una redirección a `/login?volver=/mi-cuenta`; después del login, la app lo devuelve a la página que quería.
-
-**¿Cómo se guarda, lee y borra una cookie?** En `servicios/cookies.ts`: `guardar()` escribe `document.cookie` con `max-age`; `leer()` separa el texto de `document.cookie` por `; `; `eliminar()` vuelve a escribir la cookie con `max-age=0`.
-
-**¿Cómo funciona la geolocalización?** `Geolocalizacion.obtenerUbicacion()` convierte `navigator.geolocation.getCurrentPosition` en una promesa. Buscar calcula la distancia a cada propiedad con la fórmula de Haversine (`distanciaKm()`) y las ordena.
-
-**¿Dónde se usa el ciclo de vida?** `Login.ngOnInit()` llena el correo cuando vienes de registrarte.
-
-**¿Cómo se guardan las fotos?** localStorage solo guarda texto y tiene poco espacio (unos 5 MB). Por eso `comprimirImagen()` dibuja cada foto en un `<canvas>` más pequeño (máximo 800 px de ancho) y la convierte en texto con `toDataURL('image/jpeg', 0.7)`. Una foto de 500 KB queda en unos 60 KB. Si aun así no cabe, la página muestra un mensaje en vez de dañarse.
-
-**Cambios en vivo que pueden pedir:**
-
-- *Agregar una validación*: en el `fb.group` del formulario, agrega el validador (por ejemplo `Validators.maxLength(30)`) y un mensaje nuevo en el HTML dentro del `@if (hayError(...))`.
-- *Agregar un campo*: agrégalo al `fb.group`, crea el `label` + `input` con `formControlName` y, si se debe guardar, agrégalo a la interfaz en `modelos/`.
-- *Agregar una cookie*: agrega el nombre en `COOKIES` (`servicios/cookies.ts`) y llama `cookies.guardar(nombre, valor, dias)`.
-- *Cambiar la geolocalización*: las opciones (`enableHighAccuracy`, `timeout`, `maximumAge`) están al inicio de `servicios/geolocalizacion.ts`.
