@@ -1,170 +1,195 @@
+/* Cabecera azul: texto a la izquierda */
 .cabecera {
   text-align: left;
 }
 
+/* Líneas de la cabecera: ícono y texto en fila */
 .cabecera p {
   display: flex;
-  align-items: center;
-  gap: 0.3rem;
+  align-items: center; /* centrados de arriba a abajo */
+  gap: 0.3rem; /* espacio entre ícono y texto */
 }
 
+/* Etiqueta "ARRIENDO" o "VENTA" */
 .badge {
-  display: inline-block;
-  padding: 0.15rem 0.5rem;
-  border-radius: 3px;
-  background: var(--verde);
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
+  display: inline-block; /* solo ocupa lo que mide el texto */
+  padding: 0.15rem 0.5rem; /* espacio por dentro */
+  border-radius: 3px; /* esquinas un poquito redondeadas */
+  background: var(--verde); /* verde para arriendo */
+  font-size: 0.7rem; /* letra pequeña */
+  font-weight: 700; /* negrita */
+  text-transform: uppercase; /* en mayúsculas */
 }
 
+/* Si es venta, la etiqueta es azul */
 .badge.venta {
   background: var(--azul-claro);
 }
 
+/* Precio grande en recuadro naranja */
 .cabecera .precio {
-  display: inline-block;
-  margin-top: var(--espacio-m);
-  padding: 0.35rem 0.8rem;
-  border-radius: var(--radio-s);
-  background: var(--naranja);
-  color: #fff;
-  font-size: 1.2rem;
-  font-weight: 800;
+  display: inline-block; /* solo ocupa lo que mide el texto */
+  margin-top: var(--espacio-m); /* espacio arriba */
+  padding: 0.35rem 0.8rem; /* espacio por dentro */
+  border-radius: var(--radio-s); /* esquinas redondeadas */
+  background: var(--naranja); /* fondo naranja */
+  color: #fff; /* texto blanco */
+  font-size: 1.2rem; /* letra grande */
+  font-weight: 800; /* muy negrita */
 }
 
+/* Dos columnas: información a la izquierda, contacto a la derecha */
 .diseno {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
-  gap: var(--espacio-l);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) 340px; /* izquierda flexible, derecha de 340px */
+  gap: var(--espacio-l); /* espacio entre columnas */
+  align-items: start; /* cada columna empieza arriba */
   margin-top: var(--espacio-l);
 }
 
+/* Columna principal: bloques uno debajo del otro */
 .principal {
   display: flex;
   flex-direction: column;
   gap: var(--espacio-m);
 }
 
+/* Recuadro azul con la casita cuando no hay fotos */
 .galeria {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column; /* ícono y texto uno debajo del otro */
+  align-items: center; /* centrados a los lados */
+  justify-content: center; /* centrados de arriba a abajo */
   gap: var(--espacio-s);
-  height: 260px;
-  border-radius: var(--radio-m);
-  background: var(--azul-marca);
-  color: rgba(255, 255, 255, 0.4);
-  font-weight: 600;
+  height: 260px; /* alto del recuadro */
+  border-radius: var(--radio-m); /* esquinas redondeadas */
+  background: var(--azul-marca); /* fondo azul */
+  color: rgba(255, 255, 255, 0.4); /* blanco casi transparente */
+  font-weight: 600; /* semi-negrita */
 }
 
+/* Galería cuando sí hay fotos: foto grande y miniaturas abajo */
 .galeria-fotos {
   display: flex;
   flex-direction: column;
   gap: var(--espacio-s);
 }
 
+/* Foto grande */
 .foto-grande {
-  width: 100%;
-  height: 380px;
-  object-fit: cover;
-  border-radius: var(--radio-m);
-  background: var(--azul-marca);
+  width: 100%; /* todo el ancho */
+  height: 380px; /* alto fijo */
+  object-fit: cover; /* llena el espacio sin deformarse */
+  border-radius: var(--radio-m); /* esquinas redondeadas */
+  background: var(--azul-marca); /* azul mientras carga */
 }
 
+/* Fila de fotos pequeñas */
 .miniaturas {
-  list-style: none;
+  list-style: none; /* sin puntos de lista */
   margin: 0;
   padding: 0;
-  display: flex;
-  gap: var(--espacio-s);
-  overflow-x: auto;
+  display: flex; /* en fila */
+  gap: var(--espacio-s); /* espacio entre miniaturas */
+  overflow-x: auto; /* si no caben, se desliza hacia los lados */
 }
 
+/* Botón de cada miniatura */
 .miniaturas button {
   padding: 0;
-  border: 3px solid transparent;
+  border: 3px solid transparent; /* borde invisible (para que no salte al activarse) */
   border-radius: var(--radio-s);
-  background: none;
-  cursor: pointer;
-  opacity: 0.7;
+  background: none; /* sin fondo */
+  cursor: pointer; /* manito */
+  opacity: 0.7; /* un poco transparente */
 }
 
+/* Miniatura elegida: borde naranja y sin transparencia */
 .miniaturas button.activa {
   border-color: var(--naranja);
   opacity: 1;
 }
 
+/* Imagen de la miniatura */
 .miniaturas img {
   width: 90px;
   height: 64px;
-  object-fit: cover;
+  object-fit: cover; /* llena sin deformarse */
   border-radius: 3px;
 }
 
+/* Celular: foto grande más bajita */
 @media (max-width: 640px) {
   .foto-grande {
     height: 230px;
   }
 }
 
+/* Títulos de cada bloque */
 h2 {
   font-size: 1.05rem;
-  margin-bottom: var(--espacio-m);
+  margin-bottom: var(--espacio-m); /* espacio debajo */
 }
 
+/* Datos de la casa (habitaciones, baños, área...) en rejilla */
 .datos {
-  list-style: none;
+  list-style: none; /* sin puntos de lista */
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* las que quepan, mínimo 150px */
   gap: var(--espacio-m);
-  color: var(--texto-suave);
+  color: var(--texto-suave); /* gris */
 }
 
+/* Cada dato: ícono y texto en fila */
 .datos li {
   display: flex;
   align-items: center;
   gap: var(--espacio-s);
 }
 
+/* Primera letra en mayúscula (ej. "Apartamento") */
 .capital {
   text-transform: capitalize;
 }
 
+/* El valor de cada dato, en color oscuro */
 .datos strong {
   color: var(--texto);
 }
 
+/* Panel de contacto: se queda quieto al bajar la página */
 .contacto {
-  position: sticky;
-  top: 84px;
+  position: sticky; /* pegado mientras se hace scroll */
+  top: 84px; /* se detiene debajo del navbar */
   display: flex;
   flex-direction: column;
   gap: var(--espacio-m);
 }
 
+/* Título del contacto sin margen */
 .contacto h2 {
   margin: 0;
 }
 
+/* Texto de ayuda gris; corta palabras largas como correos */
 .ayuda {
   color: var(--texto-suave);
   font-size: 0.85rem;
   word-break: break-word;
 }
 
+/* Enlace "Volver" en azul y sin subrayado */
 .volver {
   color: var(--azul-claro);
   font-size: 0.9rem;
   text-decoration: none;
 }
 
+/* Mensaje cuando la propiedad no existe: centrado */
 .no-existe {
-  padding-block: 4rem;
+  padding-block: 4rem; /* espacio arriba y abajo */
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -172,11 +197,13 @@ h2 {
   gap: var(--espacio-m);
 }
 
+/* Responsive: tablet y celular, una sola columna */
 @media (max-width: 900px) {
   .diseno {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* El contacto ya no se queda pegado */
   .contacto {
     position: static;
   }

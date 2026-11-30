@@ -1,9 +1,17 @@
+<!-- Enlace escondido para teclado: aparece con Tab y lleva al contenido -->
 <a href="#contenido" class="saltar">Saltar al contenido</a>
+
+<!-- Menú de arriba, igual en todas las páginas -->
 <app-navbar />
 
+<!-- Caja del centro; tabindex="-1" permite que reciba el foco al saltar aquí -->
 <main id="contenido" tabindex="-1">
+  <!-- Hueco donde aparece la página actual (Inicio, Buscar, etc.) -->
   <router-outlet />
 </main>
 
+<!-- Pie de página -->
 <app-footer />
+
+<!-- Banner de cookies (solo se ve si no ha respondido) -->
 <app-banner-cookies />

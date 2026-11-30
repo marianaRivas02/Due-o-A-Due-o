@@ -44,7 +44,7 @@ export class Navbar {
     { texto: 'Soporte', ruta: '/soporte' },
   ];
 
-  // Botón ☰: si está cerrado lo abre y si está abierto lo cierra
+  // Botón  si está cerrado lo abre y si está abierto lo cierra
   alternarMenu(): void {
     this.menuAbierto.update((abierto) => !abierto);
   }

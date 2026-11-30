@@ -1,25 +1,41 @@
+<!-- Si la casa existe, se guarda en "p" -->
 @if (propiedad(); as p) {
+  <!-- Cabecera azul con los datos principales -->
   <section class="cabecera-pagina cabecera" aria-labelledby="detalle-titulo">
     <div class="contenedor">
+      <!-- Etiqueta arriendo o venta; azul si es venta -->
       <span class="badge" [class.venta]="p.operacion === 'venta'">{{ p.operacion }}</span>
+      <!-- Título de la casa -->
       <h1 id="detalle-titulo">{{ p.titulo }}</h1>
+      <!-- Ubicación con ícono de pin -->
       <p><app-icono nombre="ubicacion" [tamano]="16" /> {{ p.barrio }} - {{ p.ciudad }}, {{ p.departamento }}</p>
+      <!-- Precio con el pipe -->
       <p class="precio">{{ p.precio | precio: p.operacion }}</p>
     </div>
   </section>
 
+  <!-- Dos columnas: información y contacto -->
   <div class="contenedor diseno">
+    <!-- Columna principal -->
     <article class="principal">
+      <!-- Si hay fotos, muestra la galería -->
       @if (p.fotos.length > 0) {
         <section class="galeria-fotos" aria-label="Galería de fotos">
+          <!-- Foto grande: la que está elegida en fotoActual -->
           <img class="foto-grande" [src]="p.fotos[fotoActual()]"
                [alt]="'Foto ' + (fotoActual() + 1) + ' de ' + p.fotos.length + ': ' + p.titulo">
+          <!-- Miniaturas solo si hay más de una foto -->
           @if (p.fotos.length > 1) {
             <ul class="miniaturas">
+              <!-- Una miniatura por foto; $index es su posición -->
               @for (foto of p.fotos; track $index) {
                 <li>
-                  <button type="button" (click)="fotoActual.set($index)" [class.activa]="$index === fotoActual()"
-                          [attr.aria-label]="'Ver foto ' + ($index + 1)" [attr.aria-pressed]="$index === fotoActual()">
+                  <!-- Al tocarla, cambia la foto grande; la elegida tiene borde naranja -->
+                  <button type="button" (click)="fotoActual.set($index)"
+                          [class.activa]="$index === fotoActual()"
+                          [attr.aria-label]="'Ver foto ' + ($index + 1)"
+                          [attr.aria-pressed]="$index === fotoActual()">
+                    <!-- alt vacío porque el botón ya tiene su nombre -->
                     <img [src]="foto" alt="">
                   </button>
                 </li>
@@ -28,50 +44,72 @@
           }
         </section>
       } @else {
+        <!-- Sin fotos: recuadro azul con la casita -->
         <div class="galeria" role="img" [attr.aria-label]="p.titulo + ' (sin fotos)'">
           <app-icono nombre="casa" [tamano]="72" />
           <span>Sin fotos</span>
         </div>
       }
 
+      <!-- Panel de características -->
       <section class="panel">
         <h2>Características</h2>
         <ul class="datos">
+          <!-- Dormitorios -->
           <li><app-icono nombre="cama" /> <strong>{{ p.habitaciones }}</strong> dormitorios</li>
+          <!-- Baños -->
           <li><app-icono nombre="bano" /> <strong>{{ p.banos }}</strong> baños</li>
+          <!-- Área -->
           <li><app-icono nombre="area" /> <strong>{{ p.area }}</strong> m²</li>
+          <!-- Tipo, con la primera letra en mayúscula -->
           <li><app-icono nombre="casa" /> <strong class="capital">{{ p.tipo }}</strong></li>
         </ul>
       </section>
 
+      <!-- Panel de descripción -->
       <section class="panel">
         <h2>Descripción</h2>
         <p>{{ p.descripcion }}</p>
       </section>
 
+      <!-- Panel con el mapa de la casa -->
       <section class="panel">
         <h2>Ubicación</h2>
         <app-mapa [lat]="p.lat" [lng]="p.lng" [titulo]="'Mapa de ' + p.titulo" />
       </section>
     </article>
 
+    <!-- Panel de contacto (derecha) -->
     <aside class="panel contacto" aria-labelledby="contacto-titulo">
       <h2 id="contacto-titulo">Habla directo con el dueño</h2>
       <p class="ayuda">Sin comisión ni intermediarios.</p>
+
+      <!-- Si inició sesión: botón para escribirle al dueño -->
       @if (auth.estaAutenticado()) {
-        <a class="boton boton-naranja boton-ancho" [href]="'mailto:' + p.propietario + '?subject=Interés en ' + p.titulo">
-          <app-icono nombre="correo" [tamano]="18" /> Contactar propietario
+        <!-- mailto abre el correo con el asunto ya escrito -->
+        <a class="boton boton-naranja boton-ancho"
+           [href]="'mailto:' + p.propietario + '?subject=Interés en ' + p.titulo">
+          <app-icono nombre="correo" [tamano]="18" />
+          Contactar propietario
         </a>
+        <!-- Muestra el correo del dueño -->
         <p class="ayuda">Correo del dueño: {{ p.propietario }}</p>
       } @else {
+        <!-- Si no inició sesión: aviso y botones -->
         <p class="alerta alerta-info">Inicia sesión para ver los datos de contacto del dueño.</p>
-        <a routerLink="/login" [queryParams]="{ volver: '/propiedad/' + p.id }" class="boton boton-naranja boton-ancho">Iniciar sesión</a>
+        <!-- Login; volver lo regresa a esta misma casa después -->
+        <a routerLink="/login" [queryParams]="{ volver: '/propiedad/' + p.id }"
+           class="boton boton-naranja boton-ancho">Iniciar sesión</a>
+        <!-- Crear cuenta -->
         <a routerLink="/registro" class="boton boton-claro boton-ancho">Crear cuenta</a>
       }
+
+      <!-- Volver a Buscar -->
       <a routerLink="/buscar" class="volver">← Volver a la búsqueda</a>
     </aside>
   </div>
 } @else {
+  <!-- Si la casa no existe -->
   <section class="contenedor no-existe">
     <h1>Esta propiedad no existe</h1>
     <p>Puede que el dueño la haya retirado.</p>

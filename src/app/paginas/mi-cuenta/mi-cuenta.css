@@ -1,107 +1,124 @@
+/* Dos columnas: mis propiedades a la izquierda, panel lateral a la derecha */
 .diseno {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
+  grid-template-columns: minmax(0, 1fr) 340px; /* izquierda flexible, derecha de 340px */
   gap: var(--espacio-l);
-  align-items: start;
+  align-items: start; /* cada columna empieza arriba */
   margin-top: var(--espacio-l);
 }
 
+/* Título "Mis propiedades" a un lado y botón al otro */
 .encabezado {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: wrap; /* si no cabe, el botón baja */
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-between; /* uno a cada lado */
   gap: var(--espacio-m);
   margin-bottom: var(--espacio-m);
 }
 
+/* El título no lleva margen aquí */
 .encabezado .titulo-seccion {
   margin: 0;
 }
 
+/* Tarjetas de mis casas: las que quepan, mínimo 260px cada una */
 .rejilla {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: var(--espacio-m);
 }
 
+/* Mensaje cuando todavía no he publicado nada, centrado */
 .vacio {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--espacio-m);
   padding: var(--espacio-xl);
-  color: var(--texto-suave);
+  color: var(--texto-suave); /* gris */
   text-align: center;
 }
 
+/* Columna derecha: paneles uno debajo del otro */
 .lateral {
   display: flex;
   flex-direction: column;
   gap: var(--espacio-m);
 }
 
+/* Dentro de cada panel, cosas una debajo de la otra */
 .lateral .panel {
   display: flex;
   flex-direction: column;
   gap: var(--espacio-m);
 }
 
+/* Títulos de los paneles */
 h2 {
   font-size: 1.05rem;
 }
 
+/* Lista de mis datos (nombre, correo, rol): nombre del dato a la izquierda y valor a la derecha */
 dl {
   margin: 0;
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto 1fr; /* dos columnas */
   gap: var(--espacio-s) var(--espacio-m);
   font-size: 0.9rem;
 }
 
+/* Nombre del dato en gris (ej. "Correo") */
 dt {
   color: var(--texto-suave);
 }
 
+/* Valor del dato; corta palabras largas como el correo */
 dd {
   margin: 0;
   word-break: break-word;
 }
 
+/* Primera letra en mayúscula (ej. "Propietario") */
 .capital {
   text-transform: capitalize;
 }
 
+/* Texto de ayuda pequeño y gris */
 .ayuda {
   color: var(--texto-suave);
   font-size: 0.85rem;
 }
 
+/* Lista de las cookies guardadas */
 .cookies {
-  list-style: none;
+  list-style: none; /* sin puntos de lista */
   margin: 0;
   padding: 0;
   display: flex;
-  flex-direction: column;
+  flex-direction: column; /* una debajo de la otra */
   gap: var(--espacio-s);
   font-size: 0.85rem;
 }
 
+/* Cada cookie: nombre a un lado y valor al otro, en cajita gris */
 .cookies li {
   display: flex;
   justify-content: space-between;
   gap: var(--espacio-s);
   padding: var(--espacio-s);
-  background: var(--fondo);
+  background: var(--fondo); /* gris clarito */
   border-radius: var(--radio-s);
-  word-break: break-all;
+  word-break: break-all; /* corta textos largos para que no se salgan */
 }
 
+/* Nombre de la cookie en azul y negrita */
 code {
   color: var(--azul-marca);
   font-weight: 600;
 }
 
+/* Responsive: tablet y celular, una sola columna */
 @media (max-width: 900px) {
   .diseno {
     grid-template-columns: minmax(0, 1fr);

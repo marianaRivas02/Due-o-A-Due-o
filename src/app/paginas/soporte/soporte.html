@@ -1,3 +1,4 @@
+<!-- Cabecera azul de la página -->
 <section class="cabecera-pagina" aria-labelledby="soporte-titulo">
   <div class="contenedor">
     <p class="etiqueta">Soporte</p>
@@ -7,9 +8,11 @@
 </section>
 
 <div class="contenedor">
+  <!-- Tarjetas de ayuda: una por cada elemento de la lista del .ts -->
   <ul class="ayudas">
     @for (a of ayudas; track a.titulo) {
       <li class="panel">
+        <!-- Cuadrito rosa con el ícono -->
         <span class="icono"><app-icono [nombre]="a.icono" /></span>
         <h2>{{ a.titulo }}</h2>
         <p>{{ a.texto }}</p>
@@ -17,20 +20,27 @@
     }
   </ul>
 
+  <!-- Dos columnas: contacto y parte legal -->
   <div class="diseno">
+    <!-- Columna izquierda: formulario de contacto -->
     <section class="panel" aria-labelledby="contacto-titulo">
       <h2 id="contacto-titulo">Contacto</h2>
+      <!-- Aviso verde después de enviar -->
       @if (enviado()) {
         <p class="alerta alerta-exito" role="status">¡Gracias! Recibimos tu mensaje y te responderemos pronto.</p>
       }
+      <!-- Formulario; al enviarlo llama a enviar(); novalidate apaga los avisos del navegador -->
       <form class="formulario" [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+        <!-- Fila: nombre y correo -->
         <div class="fila-campos">
+          <!-- Nombre -->
           <div class="campo">
             <label for="s-nombre">Nombre</label>
             <input id="s-nombre" type="text" formControlName="nombre" autocomplete="name"
                    [attr.aria-invalid]="invalido('nombre')" aria-describedby="s-nombre-error">
             <span id="s-nombre-error" class="error">@if (invalido('nombre')) { Escribe tu nombre. }</span>
           </div>
+          <!-- Correo -->
           <div class="campo">
             <label for="s-email">Correo</label>
             <input id="s-email" type="email" formControlName="email" autocomplete="email" inputmode="email"
@@ -38,6 +48,7 @@
             <span id="s-email-error" class="error">@if (invalido('email')) { Escribe un correo válido. }</span>
           </div>
         </div>
+        <!-- Lista para elegir el asunto -->
         <div class="campo">
           <label for="s-asunto">Asunto</label>
           <select id="s-asunto" formControlName="asunto">
@@ -47,18 +58,22 @@
             <option value="otro">Otro</option>
           </select>
         </div>
+        <!-- Mensaje (texto largo) -->
         <div class="campo">
           <label for="s-mensaje">Mensaje</label>
           <textarea id="s-mensaje" formControlName="mensaje"
                     [attr.aria-invalid]="invalido('mensaje')" aria-describedby="s-mensaje-error"></textarea>
           <span id="s-mensaje-error" class="error">@if (invalido('mensaje')) { El mensaje necesita al menos 10 caracteres. }</span>
         </div>
+        <!-- Botón; desactivado si el formulario está mal -->
         <button type="submit" class="boton boton-naranja" [disabled]="form.invalid">Enviar mensaje</button>
       </form>
     </section>
 
+    <!-- Columna derecha: términos y privacidad -->
     <section class="panel legal" aria-labelledby="legal-titulo">
       <h2 id="legal-titulo">Términos y privacidad</h2>
+      <!-- details: se abre y se cierra al tocar el summary -->
       <details>
         <summary>Términos y condiciones</summary>
         <p>Cada usuario es responsable de la información que publica. Dueño a Dueño no participa en la negociación.</p>

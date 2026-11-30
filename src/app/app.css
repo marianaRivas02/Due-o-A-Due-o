@@ -1,27 +1,30 @@
+/* La etiqueta de la app: todo en columna (navbar, contenido, footer) */
 :host {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+  display: flex; /* elementos ordenados con flex */
+  flex-direction: column; /* uno debajo del otro */
+  min-height: 100vh; /* mínimo toda la pantalla de alto, así el footer queda abajo */
 }
 
+/* Contenido de cada página */
 main {
-  flex: 1;
-  outline: none;
+  flex: 1; /* ocupa todo el espacio que sobra y empuja el footer al fondo */
+  outline: none; /* sin borde raro cuando recibe el foco */
 }
 
-/* Enlace para personas que navegan con teclado: aparece al presionar Tab */
+/* Enlace "Saltar al contenido" para quienes navegan con teclado */
 .saltar {
-  position: absolute;
-  left: var(--espacio-m);
-  top: -60px;
-  z-index: 200;
-  padding: var(--espacio-s) var(--espacio-m);
-  background: var(--naranja);
-  color: #fff;
-  border-radius: var(--radio-s);
-  font-weight: 600;
+  position: absolute; /* se ubica libre, encima de lo demás */
+  left: var(--espacio-m); /* separado del borde izquierdo */
+  top: -60px; /* escondido arriba, fuera de la pantalla */
+  z-index: 200; /* queda encima de todo */
+  padding: var(--espacio-s) var(--espacio-m); /* espacio por dentro */
+  background: var(--naranja); /* fondo naranja */
+  color: #fff; /* texto blanco */
+  border-radius: var(--radio-s); /* esquinas redondeadas */
+  font-weight: 600; /* semi-negrita */
 }
 
+/* Al presionar Tab, el enlace baja y aparece */
 .saltar:focus {
-  top: var(--espacio-s);
+  top: var(--espacio-s); /* entra a la pantalla, arriba */
 }

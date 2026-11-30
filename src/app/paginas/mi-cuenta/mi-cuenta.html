@@ -1,19 +1,29 @@
+<!-- Solo se muestra si hay sesión; los datos del usuario se guardan en "sesion" -->
 @if (auth.sesion(); as sesion) {
+  <!-- Cabecera azul con el saludo -->
   <section class="cabecera-pagina" aria-labelledby="cuenta-titulo">
     <div class="contenedor">
+      <!-- Etiqueta naranja pequeña -->
       <p class="etiqueta">Mi Cuenta</p>
+      <!-- Saludo con el nombre del usuario -->
       <h1 id="cuenta-titulo">Hola, {{ sesion.nombre }}</h1>
+      <!-- Dice si es propietario o comprador, y muestra su correo -->
       <p>{{ sesion.rol === 'propietario' ? 'Panel del propietario' : 'Panel del comprador' }} · {{ sesion.email }}</p>
     </div>
   </section>
 
+  <!-- Dos columnas: publicaciones y panel lateral -->
   <div class="contenedor diseno">
+    <!-- Columna izquierda: mis publicaciones -->
     <section class="publicaciones" aria-labelledby="mis-titulo">
+      <!-- Título a un lado y botón al otro -->
       <div class="encabezado">
         <h2 id="mis-titulo" class="titulo-seccion">Mis publicaciones</h2>
+        <!-- Lleva a la página Publicar -->
         <a routerLink="/publicar" class="boton boton-naranja">+ Nueva publicación</a>
       </div>
 
+      <!-- Si ya publicó algo, una tarjeta por cada casa -->
       @if (misPublicaciones().length > 0) {
         <div class="rejilla">
           @for (p of misPublicaciones(); track p.id) {
@@ -21,6 +31,7 @@
           }
         </div>
       } @else {
+        <!-- Si no ha publicado nada: mensaje con casita y botón -->
         <div class="panel vacio">
           <app-icono nombre="casa" [tamano]="40" />
           <p>Todavía no has publicado ningún inmueble.</p>
@@ -29,22 +40,29 @@
       }
     </section>
 
+    <!-- Columna derecha: perfil y cookies -->
     <aside class="lateral">
+      <!-- Panel "Mi perfil" -->
       <section class="panel" aria-labelledby="perfil-titulo">
         <h2 id="perfil-titulo">Mi perfil</h2>
+        <!-- Lista de datos: dt es el nombre del dato y dd su valor -->
         <dl>
           <dt>Nombre</dt><dd>{{ sesion.nombre }}</dd>
           <dt>Correo</dt><dd>{{ sesion.email }}</dd>
+          <!-- capital: primera letra en mayúscula -->
           <dt>Tipo de cuenta</dt><dd class="capital">{{ sesion.rol }}</dd>
         </dl>
+        <!-- Botón para cerrar sesión -->
         <button type="button" class="boton boton-claro boton-ancho" (click)="cerrarSesion()">
           <app-icono nombre="salir" [tamano]="18" /> Cerrar sesión
         </button>
       </section>
 
+      <!-- Panel "Mis cookies" -->
       <section class="panel" aria-labelledby="cookies-titulo">
         <h2 id="cookies-titulo">Mis cookies</h2>
         <p class="ayuda">Estas son las cookies que Dueño a Dueño guardó en este navegador:</p>
+        <!-- Si hay cookies: muestra el nombre y el valor de cada una -->
         @if (listaCookies().length > 0) {
           <ul class="cookies">
             @for (c of listaCookies(); track c.nombre) {
@@ -52,11 +70,14 @@
             }
           </ul>
         } @else {
+          <!-- Si no hay cookies -->
           <p class="ayuda"><em>No hay cookies guardadas.</em></p>
         }
+        <!-- Aviso verde después de borrarlas -->
         @if (mensajeCookies()) {
           <p class="alerta alerta-exito" role="status">{{ mensajeCookies() }}</p>
         }
+        <!-- Botón para borrar las cookies; desactivado si no hay ninguna -->
         <button type="button" class="boton boton-claro boton-ancho" (click)="borrarCookies()"
                 [disabled]="listaCookies().length === 0">
           <app-icono nombre="papelera" [tamano]="18" /> Eliminar mis cookies

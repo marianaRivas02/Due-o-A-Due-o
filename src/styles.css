@@ -1,117 +1,119 @@
-/*
-   Estilos globales de la pagina 
+/* Estilos globales de la página.
    Todas las medidas y colores salen de estas variables,
-   así no se repiten valores en cada componente.
-   */
+   así no se repiten valores en cada componente. */
 :root {
   /* Colores de la marca (tomados del mockup) */
-  --azul-noche: #0a1733;     
-  --azul-marca: #0d2154;      
-  --azul-boton: #0b1530;      
-  --azul-claro: #3b82f6;    
-  --azul-suave: #e8f0fe;
-  --naranja: #f26b1d;        
-  --naranja-oscuro: #d95a10;
-  --naranja-suave: #fff1e8;
-  --verde: #10b981;          
-  --verde-suave: #e7f8f1;
-  --morado-suave: #f1ecfe;
-  --morado: #7c3aed;
-  --rosa-suave: #fdecf3;
-  --rosa: #db2777;
-  --rojo-error: #c0392b;
-  --verde-ok: #1a7f37;
-  --amarillo-pendiente: #d4a017;
+  --azul-noche: #0a1733; /* azul muy oscuro */
+  --azul-marca: #0d2154; /* azul principal */
+  --azul-boton: #0b1530; /* azul de botones oscuros */
+  --azul-claro: #3b82f6; /* azul vivo (venta, foco) */
+  --azul-suave: #e8f0fe; /* azul clarito de fondo */
+  --naranja: #f26b1d; /* naranja principal */
+  --naranja-oscuro: #d95a10; /* naranja al pasar el mouse */
+  --naranja-suave: #fff1e8; /* naranja clarito de fondo */
+  --verde: #10b981; /* verde (arriendo) */
+  --verde-suave: #e7f8f1; /* verde clarito de fondo */
+  --morado-suave: #f1ecfe; /* morado clarito */
+  --morado: #7c3aed; /* morado */
+  --rosa-suave: #fdecf3; /* rosa clarito */
+  --rosa: #db2777; /* rosa */
+  --rojo-error: #c0392b; /* rojo de errores */
+  --verde-ok: #1a7f37; /* verde de campo correcto */
+  --amarillo-pendiente: #d4a017; /* amarillo de "verificando" */
+  --fondo: #f3f5f9; /* gris claro del fondo */
+  --superficie: #ffffff; /* blanco de tarjetas */
+  --texto: #111827; /* color del texto */
+  --texto-suave: #6b7280; /* gris del texto secundario */
+  --borde: #e5e7eb; /* gris de bordes */
 
-  --fondo: #f3f5f9;
-  --superficie: #ffffff;
-  --texto: #111827;
-  --texto-suave: #6b7280;
-  --borde: #e5e7eb;
-
-  /* Tipografía */
+  /* Tipografía: Inter, y si no está, otras parecidas */
   --fuente: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
 
-  /* Espaciados, bordes y sombras */
+  /* Espacios, de más pequeño a más grande */
   --espacio-xs: 0.25rem;
   --espacio-s: 0.5rem;
   --espacio-m: 1rem;
   --espacio-l: 1.5rem;
   --espacio-xl: 2.5rem;
+  /* Esquinas redondeadas */
   --radio-s: 6px;
   --radio-m: 10px;
   --radio-l: 14px;
-  --radio-pill: 999px;
-  --sombra: 0 2px 6px rgba(15, 23, 42, 0.12);
-  --sombra-alta: 0 10px 24px rgba(15, 23, 42, 0.14);
+  --radio-pill: 999px; /* forma de pastilla */
+  /* Sombras */
+  --sombra: 0 2px 6px rgba(15, 23, 42, 0.12); /* suave */
+  --sombra-alta: 0 10px 24px rgba(15, 23, 42, 0.14); /* fuerte */
+  /* Ancho máximo del contenido */
   --ancho-max: 1520px;
 }
 
-*,
-*::before,
-*::after {
+/* El ancho incluye el borde y el espacio interno */
+*, *::before, *::after {
   box-sizing: border-box;
 }
 
-html,
-body {
+/* Sin márgenes y sin scroll hacia los lados */
+html, body {
   margin: 0;
-  overflow-x: hidden; 
+  overflow-x: hidden;
 }
 
+/* Letra, color y fondo de toda la página */
 body {
   font-family: var(--fuente);
   color: var(--texto);
   background: var(--fondo);
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
+  line-height: 1.5; /* espacio entre líneas */
+  -webkit-font-smoothing: antialiased; /* letra más suave */
 }
 
+/* Las imágenes nunca se salen de su caja */
 img {
   max-width: 100%;
   display: block;
 }
 
+/* Los enlaces toman el color del texto que los rodea */
 a {
   color: inherit;
 }
 
+/* Títulos y párrafos sin márgenes automáticos */
 h1, h2, h3, p {
   margin: 0;
 }
 
-button,
-input,
-select,
-textarea {
+/* Botones y campos usan la misma letra de la página */
+button, input, select, textarea {
   font: inherit;
 }
 
 /* Contenedor centrado que usan todas las páginas */
 .contenedor {
   width: 100%;
-  max-width: var(--ancho-max);
-  margin: 0 auto;
-  padding-inline: var(--espacio-l);
+  max-width: var(--ancho-max); /* no más ancho que esto */
+  margin: 0 auto; /* centrado */
+  padding-inline: var(--espacio-l); /* espacio a los lados */
 }
 
-/* Botones reutilizables */
+/* Botón base reutilizable */
 .boton {
-  display: inline-flex;
+  display: inline-flex; /* ícono y texto en línea */
   align-items: center;
   justify-content: center;
   gap: var(--espacio-s);
-  min-height: 44px; 
+  min-height: 44px; /* fácil de tocar en celular */
   padding: 0 var(--espacio-l);
   border: 0;
   border-radius: var(--radio-s);
   font-weight: 600;
   font-size: 0.92rem;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.15s, transform 0.15s;
+  text-decoration: none; /* sin subrayado */
+  cursor: pointer; /* manito */
+  transition: background-color 0.15s, transform 0.15s; /* cambio suave */
 }
 
+/* Borde azul cuando se llega con el teclado (accesibilidad) */
 .boton:focus-visible,
 a:focus-visible,
 input:focus-visible,
@@ -121,59 +123,61 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
+/* Botón desactivado: medio transparente y sin manito */
 .boton:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
+/* Botón naranja */
 .boton-naranja {
   background: var(--naranja);
   color: #fff;
 }
-
 .boton-naranja:hover:not(:disabled) {
-  background: var(--naranja-oscuro);
+  background: var(--naranja-oscuro); /* más oscuro al pasar el mouse */
 }
 
+/* Botón azul oscuro */
 .boton-oscuro {
   background: var(--azul-boton);
   color: #fff;
 }
-
 .boton-oscuro:hover:not(:disabled) {
   background: var(--azul-marca);
 }
 
+/* Botón blanco con borde */
 .boton-claro {
   background: var(--superficie);
   color: var(--texto);
   border: 1px solid var(--borde);
 }
-
 .boton-claro:hover:not(:disabled) {
-  border-color: var(--azul-claro);
+  border-color: var(--azul-claro); /* borde azul al pasar el mouse */
   color: var(--azul-claro);
 }
 
+/* Botón de todo el ancho */
 .boton-ancho {
   width: 100%;
 }
 
-/* Títulos de sección ("Secciones principales", etc.) */
+/* Títulos de sección */
 .titulo-seccion {
   font-size: 1.15rem;
   font-weight: 700;
   margin-bottom: var(--espacio-m);
 }
 
-/* Encabezado oscuro de las páginas internas */
+/* Encabezado azul de las páginas internas */
 .cabecera-pagina {
   background: var(--azul-marca);
   color: #fff;
   padding: var(--espacio-xl) 0;
   text-align: center;
 }
-
+/* Etiqueta naranja pequeña sobre el título */
 .cabecera-pagina .etiqueta {
   color: var(--naranja);
   font-size: 0.75rem;
@@ -181,13 +185,13 @@ textarea:focus-visible {
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
-
+/* Título grande; clamp lo ajusta al tamaño de la pantalla */
 .cabecera-pagina h1 {
   font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 800;
   margin-top: var(--espacio-xs);
 }
-
+/* Texto debajo del título */
 .cabecera-pagina p {
   color: #c7d0e6;
   margin-top: var(--espacio-s);
@@ -201,25 +205,29 @@ textarea:focus-visible {
   padding: var(--espacio-l);
 }
 
-/* ===== Formularios (se usan en registro, login, publicar y soporte) ===== */
+/* Formularios (registro, login, publicar y soporte) */
+/* Campos uno debajo del otro */
 .formulario {
   display: flex;
   flex-direction: column;
   gap: var(--espacio-m);
 }
 
+/* Cada campo: título arriba y casilla abajo */
 .campo {
   display: flex;
   flex-direction: column;
   gap: var(--espacio-xs);
 }
 
+/* Título del campo en negrita */
 .campo label,
 .campo .rotulo {
   font-weight: 600;
   font-size: 0.9rem;
 }
 
+/* Casillas para escribir y listas */
 .campo input,
 .campo select,
 .campo textarea {
@@ -232,13 +240,14 @@ textarea:focus-visible {
   color: var(--texto);
 }
 
+/* Caja de texto largo: más alta y se estira solo hacia abajo */
 .campo textarea {
   min-height: 110px;
   resize: vertical;
 }
 
-/* Clases que Angular pone solo según el estado de cada campo:
-   rojo = inválido y tocado · verde = válido y tocado · amarillo = verificando (pending) */
+/* Colores automáticos que Angular pone según el estado del campo */
+/* Rojo: inválido y ya tocado (o contraseñas que no coinciden) */
 .campo input.ng-invalid.ng-touched,
 .campo select.ng-invalid.ng-touched,
 .campo textarea.ng-invalid.ng-touched,
@@ -246,73 +255,80 @@ textarea:focus-visible {
   border: 2px solid var(--rojo-error);
 }
 
+/* Verde: válido y ya tocado */
 .campo input.ng-valid.ng-touched:not(.no-coincide),
 .campo textarea.ng-valid.ng-touched {
   border: 2px solid var(--verde-ok);
 }
 
+/* Amarillo: verificando (por ejemplo, el correo) */
 .campo input.ng-pending {
   border: 2px solid var(--amarillo-pendiente);
 }
 
+/* Texto gris al lado del título del campo */
 .campo .info {
   color: var(--texto-suave);
   font-weight: 400;
 }
 
+/* Texto de ayuda pequeño debajo del campo */
 .campo .ayuda {
   color: var(--texto-suave);
   font-size: 0.8rem;
 }
 
+/* Mensaje de error en rojo */
 .error {
   color: var(--rojo-error);
   font-size: 0.82rem;
   font-weight: 500;
 }
 
+/* Varios campos en una fila; bajan solos si no caben */
 .fila-campos {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: var(--espacio-m);
 }
 
+/* Casilla de marcar con su texto al lado */
 .casilla {
   display: flex;
   align-items: flex-start;
   gap: var(--espacio-s);
   font-size: 0.9rem;
 }
-
 .casilla input {
   width: 18px;
   height: 18px;
   margin-top: 2px;
-  accent-color: var(--naranja);
+  accent-color: var(--naranja); /* el chulito sale naranja */
 }
 
+/* Cajita de aviso */
 .alerta {
   padding: 0.75rem 1rem;
   border-radius: var(--radio-s);
   font-size: 0.9rem;
 }
-
+/* Aviso rojo de error */
 .alerta-error {
   background: #fdecea;
   color: var(--rojo-error);
 }
-
+/* Aviso verde de éxito */
 .alerta-exito {
   background: var(--verde-suave);
   color: #047857;
 }
-
+/* Aviso azul de información */
 .alerta-info {
   background: var(--azul-suave);
   color: #1d4ed8;
 }
 
-/* Texto solo para lectores de pantalla */
+/* Texto escondido: solo lo leen los lectores de pantalla */
 .solo-lector {
   position: absolute;
   width: 1px;
@@ -322,12 +338,14 @@ textarea:focus-visible {
   white-space: nowrap;
 }
 
+/* Responsive: en celular, menos espacio a los lados */
 @media (max-width: 640px) {
   .contenedor {
     padding-inline: var(--espacio-m);
   }
 }
 
+/* Si la persona pidió menos movimiento, se quitan las animaciones */
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

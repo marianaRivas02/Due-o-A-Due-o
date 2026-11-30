@@ -1,21 +1,25 @@
 /* Estilos compartidos con login: los dos usan la misma tarjeta centrada */
+/* Fondo de la página del formulario */
 .pagina-form {
   display: grid;
-  place-items: center;
-  min-height: calc(100vh - 64px - 200px);
+  place-items: center; /* la tarjeta queda en el centro */
+  min-height: calc(100vh - 64px - 200px); /* alto de la pantalla menos navbar y footer */
   padding: var(--espacio-xl) var(--espacio-m);
+  /* Fondo: franja azul de 220px arriba y gris claro abajo */
   background: linear-gradient(180deg, var(--azul-marca) 0 220px, var(--fondo) 220px);
 }
 
+/* Tarjeta blanca del formulario */
 .tarjeta-form {
   width: 100%;
-  max-width: 520px;
+  max-width: 520px; /* no más ancha que esto */
   display: flex;
-  flex-direction: column;
+  flex-direction: column; /* todo uno debajo del otro */
   gap: var(--espacio-m);
-  padding: var(--espacio-xl);
+  padding: var(--espacio-xl); /* espacio por dentro */
 }
 
+/* Palabrita naranja en mayúsculas ("Crear cuenta") */
 .etiqueta {
   color: var(--naranja);
   font-size: 0.75rem;
@@ -23,26 +27,31 @@
   text-transform: uppercase;
 }
 
+/* Título grande */
 h1 {
   font-size: 1.5rem;
   font-weight: 800;
 }
 
+/* Frase de introducción y texto de abajo ("¿Ya tienes cuenta?") en gris */
 .intro,
 .cambio {
   color: var(--texto-suave);
   font-size: 0.9rem;
 }
 
+/* El texto de abajo va centrado */
 .cambio {
   text-align: center;
 }
 
+/* Enlaces en azul y negrita */
 a {
   color: var(--azul-claro);
   font-weight: 600;
 }
 
+/* Grupo de opciones (ej. propietario o comprador) sin borde */
 .opciones {
   border: 0;
   margin: 0;
@@ -50,14 +59,17 @@ a {
   gap: var(--espacio-s);
 }
 
+/* Las casillas de marcar no toman el alto de los campos de texto */
 .opciones .casilla input {
   min-height: auto;
 }
 
+/* Si el mensaje de error está vacío, no ocupa espacio */
 .error:empty {
   display: none;
 }
 
+/* Celular: menos espacio dentro de la tarjeta */
 @media (max-width: 640px) {
   .tarjeta-form {
     padding: var(--espacio-l);

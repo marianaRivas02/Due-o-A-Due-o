@@ -123,7 +123,7 @@
   white-space: nowrap;                         /* el texto no se parte */
 }
 
-/* Botón ☰: escondido en computador */
+/* Botón escondido en computador */
 .hamburguesa {
   display: none;                               /* no se ve en pantallas grandes */
   background: none;                            /* sin fondo */
@@ -135,7 +135,7 @@
 
 /* Tableta y celular (1100px o menos): menú hamburguesa */
 @media (max-width: 1100px) {
-  /* Aparece el botón ☰ */
+  /* Aparece el botón  */
   .hamburguesa {
     display: inline-flex;
   }

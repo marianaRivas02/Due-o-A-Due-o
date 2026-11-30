@@ -1,125 +1,145 @@
+/* Espacio arriba de cada bloque de la página */
 .bloque {
   margin-top: 2rem;
 }
 
+/* Lista de pasos ("Cómo funciona") en rejilla */
 .pasos {
-  list-style: none;
+  list-style: none; /* sin puntos de lista */
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: var(--espacio-m);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); /* las que quepan, mínimo 240px */
+  gap: var(--espacio-m); /* espacio entre pasos */
 }
 
+/* Cada paso: cosas una debajo de la otra */
 .pasos li {
-  position: relative;
+  position: relative; /* para poder ubicar el número adentro */
   display: flex;
   flex-direction: column;
   gap: var(--espacio-s);
-  color: var(--naranja);
+  color: var(--naranja); /* el ícono sale naranja */
 }
 
+/* Título de cada paso */
 .pasos h3 {
-  color: var(--texto);
+  color: var(--texto); /* color oscuro */
   font-size: 1rem;
 }
 
+/* Texto de cada paso */
 .pasos p {
-  color: var(--texto-suave);
+  color: var(--texto-suave); /* gris */
   font-size: 0.9rem;
 }
 
+/* Número grande del paso (1, 2, 3) en la esquina de arriba a la derecha */
 .numero {
-  position: absolute;
-  top: var(--espacio-m);
-  right: var(--espacio-m);
-  font-size: 2rem;
-  font-weight: 800;
-  color: var(--borde);
+  position: absolute; /* se ubica libre dentro del paso */
+  top: var(--espacio-m); /* separado de arriba */
+  right: var(--espacio-m); /* separado de la derecha */
+  font-size: 2rem; /* grande */
+  font-weight: 800; /* muy negrita */
+  color: var(--borde); /* gris muy clarito, de adorno */
 }
 
+/* Tarjetas de los planes en rejilla */
 .planes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); /* las que quepan, mínimo 240px */
   gap: var(--espacio-m);
 }
 
+/* Cada plan: cosas una debajo de la otra */
 .plan {
-  position: relative;
+  position: relative; /* para poder ubicar el sello encima */
   display: flex;
   flex-direction: column;
   gap: var(--espacio-s);
-  border: 2px solid transparent;
+  border: 2px solid transparent; /* borde invisible (para que no salte en el recomendado) */
 }
 
+/* Plan recomendado: borde naranja */
 .plan.recomendado {
   border-color: var(--naranja);
 }
 
+/* Sello "Recomendado" que sobresale arriba de la tarjeta */
 .sello {
-  position: absolute;
-  top: -12px;
-  right: var(--espacio-m);
-  padding: 0.1rem 0.6rem;
-  border-radius: var(--radio-pill);
-  background: var(--naranja);
-  color: #fff;
-  font-size: 0.72rem;
-  font-weight: 700;
+  position: absolute; /* se ubica libre dentro del plan */
+  top: -12px; /* se sale un poquito por arriba */
+  right: var(--espacio-m); /* separado de la derecha */
+  padding: 0.1rem 0.6rem; /* espacio por dentro */
+  border-radius: var(--radio-pill); /* forma de pastilla */
+  background: var(--naranja); /* fondo naranja */
+  color: #fff; /* texto blanco */
+  font-size: 0.72rem; /* letra pequeña */
+  font-weight: 700; /* negrita */
 }
 
+/* Precio del plan, grande y azul */
 .precio {
   font-size: 1.5rem;
   font-weight: 800;
   color: var(--azul-marca);
 }
 
+/* Lista de lo que incluye cada plan */
 .plan ul {
-  list-style: none;
-  margin: 0 0 var(--espacio-m);
+  list-style: none; /* sin puntos de lista */
+  margin: 0 0 var(--espacio-m); /* espacio solo abajo */
   padding: 0;
   display: flex;
-  flex-direction: column;
+  flex-direction: column; /* una debajo de la otra */
   gap: var(--espacio-s);
-  color: var(--texto-suave);
+  color: var(--texto-suave); /* gris */
   font-size: 0.9rem;
 }
 
+/* Cada cosa incluida: chulito y texto en fila */
 .plan li {
   display: flex;
   align-items: center;
   gap: var(--espacio-s);
 }
 
+/* El chulito sale verde */
 .plan li app-icono {
   color: var(--verde);
 }
 
+/* El botón del plan se va al fondo de la tarjeta (así quedan alineados) */
 .plan .boton {
   margin-top: auto;
 }
 
+/* Preguntas frecuentes: una debajo de la otra */
 .faq {
   display: flex;
   flex-direction: column;
   gap: var(--espacio-s);
 }
 
+/* La pregunta que se toca para abrir la respuesta */
 summary {
-  font-weight: 600;
-  cursor: pointer;
+  font-weight: 600; /* semi-negrita */
+  cursor: pointer; /* manito */
 }
 
+/* La respuesta que aparece al abrir */
 details p {
-  color: var(--texto-suave);
-  margin-top: var(--espacio-s);
+  color: var(--texto-suave); /* gris */
+  margin-top: var(--espacio-s); /* espacio arriba */
 }
 
+/* Título de la sección "Nosotros" */
 .nosotros h2 {
   font-size: 1.15rem;
-  margin-bottom: var(--espacio-s);
+  margin-bottom: var(--espacio-s); /* espacio debajo */
 }
 
+/* Texto de la sección "Nosotros" */
 .nosotros p {
-  color: var(--texto-suave);
+  color: var(--texto-suave); /* gris */
 }

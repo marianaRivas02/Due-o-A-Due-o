@@ -1,172 +1,196 @@
+/* Franja azul de arriba con el título y el buscador */
 .hero {
-  background: var(--azul-marca);
-  color: #fff;
-  text-align: center;
-  padding: 2.4rem 0 2.6rem;
+  background: var(--azul-marca); /* fondo azul */
+  color: #fff; /* texto blanco */
+  text-align: center; /* todo centrado */
+  padding: 2.4rem 0 2.6rem; /* espacio arriba y abajo */
 }
 
+/* Palabrita naranja pequeña sobre el título */
 .etiqueta {
   color: var(--naranja);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 0.7rem; /* letra pequeña */
+  font-weight: 700; /* negrita */
+  letter-spacing: 0.04em; /* letras un poco separadas */
+  text-transform: uppercase; /* en mayúsculas */
 }
 
+/* Título grande; clamp lo ajusta al tamaño de la pantalla */
 h1 {
   font-size: clamp(1.5rem, 3vw, 1.75rem);
-  font-weight: 800;
+  font-weight: 800; /* muy negrita */
   margin-top: 0.3rem;
 }
 
+/* Frase debajo del título */
 .subtitulo {
-  color: #b7c2dc;
+  color: #b7c2dc; /* azul grisáceo clarito */
   font-size: 0.9rem;
   margin-top: 0.3rem;
 }
 
+/* Barra de búsqueda: blanca, redonda y centrada */
 .buscador {
-  display: flex;
-  align-items: center;
+  display: flex; /* ícono, casilla y botón en una fila */
+  align-items: center; /* centrados de arriba a abajo */
   gap: var(--espacio-s);
-  max-width: 600px;
-  margin: 1.4rem auto 0;
-  padding: 0.3rem 0.3rem 0.3rem 1rem;
-  background: #fff;
-  border-radius: var(--radio-pill);
-  color: var(--texto-suave);
+  max-width: 600px; /* no más ancha que esto */
+  margin: 1.4rem auto 0; /* espacio arriba y centrada a los lados */
+  padding: 0.3rem 0.3rem 0.3rem 1rem; /* más espacio a la izquierda */
+  background: #fff; /* fondo blanco */
+  border-radius: var(--radio-pill); /* forma de pastilla */
+  color: var(--texto-suave); /* gris para el ícono */
 }
 
+/* La casilla donde se escribe */
 .buscador input {
-  flex: 1;
-  min-width: 0;
+  flex: 1; /* ocupa todo el espacio que sobra */
+  min-width: 0; /* deja que se encoja en pantallas pequeñas */
   min-height: 34px;
-  border: 0;
-  outline: 0;
+  border: 0; /* sin borde propio */
+  outline: 0; /* sin borde al hacer clic; el borde lo pone la barra */
   font-size: 0.9rem;
-  color: var(--texto);
+  color: var(--texto); /* color del texto escrito */
 }
 
+/* Mientras se escribe en la barra: borde naranja alrededor */
 .buscador:focus-within {
   outline: 3px solid var(--naranja);
-  outline-offset: 2px;
+  outline-offset: 2px; /* un poquito separado de la barra */
 }
 
+/* Botón redondo naranja para buscar */
 .ir {
   display: grid;
-  place-items: center;
+  place-items: center; /* ícono en el centro */
   width: 36px;
   height: 36px;
   border: 0;
-  border-radius: 50%;
+  border-radius: 50%; /* círculo */
   background: var(--naranja);
-  color: #fff;
-  cursor: pointer;
+  color: #fff; /* ícono blanco */
+  cursor: pointer; /* manito */
 }
 
+/* Al pasar el mouse, naranja más oscuro */
 .ir:hover {
   background: var(--naranja-oscuro);
 }
 
+/* Franja gris de los filtros debajo del hero */
 .franja-filtros {
-  background: var(--fondo);
-  border-bottom: 1px solid var(--borde);
-  padding: 0.7rem 0;
+  background: var(--fondo); /* gris claro */
+  border-bottom: 1px solid var(--borde); /* línea abajo */
+  padding: 0.7rem 0; /* espacio arriba y abajo */
 }
 
+/* Espacio arriba de cada bloque */
 .bloque {
   margin-top: 2rem;
 }
 
+/* Tarjetas de "Secciones principales": 5 por fila */
 .secciones {
-  list-style: none;
+  list-style: none; /* sin puntos de lista */
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, 1fr); /* 5 columnas iguales */
   gap: var(--espacio-m);
 }
 
+/* Cada tarjeta de sección (es un enlace) */
 .seccion {
-  height: 100%;
+  height: 100%; /* todas del mismo alto */
   display: flex;
-  flex-direction: column;
+  flex-direction: column; /* ícono, nombre y detalle uno debajo del otro */
   gap: 0.2rem;
   padding: var(--espacio-m);
-  background: var(--superficie);
-  border-radius: var(--radio-m);
-  box-shadow: var(--sombra);
-  text-decoration: none;
-  transition: transform 0.2s, box-shadow 0.2s;
+  background: var(--superficie); /* blanca */
+  border-radius: var(--radio-m); /* esquinas redondeadas */
+  box-shadow: var(--sombra); /* sombra suave */
+  text-decoration: none; /* sin subrayado */
+  transition: transform 0.2s, box-shadow 0.2s; /* movimiento suave */
 }
 
+/* Al pasar el mouse: sube un poquito y la sombra crece */
 .seccion:hover {
   transform: translateY(-3px);
   box-shadow: var(--sombra-alta);
 }
 
+/* Cuadrito de color donde va el ícono */
 .icono {
   display: grid;
-  place-items: center;
+  place-items: center; /* ícono en el centro */
   width: 40px;
   height: 40px;
   border-radius: var(--radio-s);
   margin-bottom: var(--espacio-s);
 }
 
+/* Colores del cuadrito: fondo clarito y ícono fuerte */
 .azul { background: var(--azul-suave); color: var(--azul-claro); }
 .naranja { background: var(--naranja-suave); color: var(--naranja); }
 .verde { background: var(--verde-suave); color: var(--verde); }
 .morado { background: var(--morado-suave); color: var(--morado); }
 .rosa { background: var(--rosa-suave); color: var(--rosa); }
 
+/* Nombre de la sección */
 .nombre {
-  font-weight: 600;
+  font-weight: 600; /* semi-negrita */
 }
 
+/* Texto pequeño debajo del nombre */
 .detalle {
-  color: var(--texto-suave);
+  color: var(--texto-suave); /* gris */
   font-size: 0.75rem;
 }
 
+/* Título "Destacadas" a la izquierda y "Ver todas" a la derecha */
 .encabezado {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+  align-items: baseline; /* alineados por la base del texto */
+  justify-content: space-between; /* uno a cada lado */
 }
 
+/* Enlace "Ver todas" en azul */
 .ver-todas {
-  display: inline-flex;
+  display: inline-flex; /* texto y flechita en fila */
   align-items: center;
   gap: 0.2rem;
   color: var(--azul-claro);
   font-size: 0.85rem;
   font-weight: 500;
-  text-decoration: none;
+  text-decoration: none; /* sin subrayado */
 }
 
+/* Al pasar el mouse, se subraya */
 .ver-todas:hover {
   text-decoration: underline;
 }
 
+/* Tarjetas de casas destacadas: 3 por fila */
 .rejilla {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--espacio-m);
 }
 
+/* Mensaje cuando no hay destacadas */
 .vacio {
   padding: var(--espacio-l);
-  background: var(--superficie);
+  background: var(--superficie); /* blanco */
   border-radius: var(--radio-m);
-  color: var(--texto-suave);
+  color: var(--texto-suave); /* gris */
 }
 
+/* Enlace dentro del mensaje, en azul */
 .vacio a {
   color: var(--azul-claro);
 }
 
-/* Tableta */
+/* Tableta: 3 secciones y 2 casas por fila */
 @media (max-width: 1024px) {
   .secciones {
     grid-template-columns: repeat(3, 1fr);
@@ -177,12 +201,13 @@ h1 {
   }
 }
 
-/* Celular */
+/* Celular: 2 secciones y 1 casa por fila */
 @media (max-width: 640px) {
   .secciones {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  /* La última sección ocupa las 2 columnas (como son 5, no queda sola a un lado) */
   .secciones li:last-child {
     grid-column: span 2;
   }

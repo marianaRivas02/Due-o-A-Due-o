@@ -1,58 +1,88 @@
+<!-- Cabecera azul de la página; se nombra con el título h1 -->
 <section class="cabecera-pagina" aria-labelledby="buscar-titulo">
   <div class="contenedor">
+    <!-- Etiqueta naranja pequeña -->
     <p class="etiqueta">Buscar</p>
+    <!-- Título principal -->
     <h1 id="buscar-titulo">Explora propiedades sin intermediarios</h1>
+
+    <!-- Barra de búsqueda -->
     <div class="buscador">
+      <!-- Ícono de lupa -->
       <app-icono nombre="buscar" [tamano]="18" />
+      <!-- Nombre del campo, solo para lectores de pantalla -->
       <label for="texto" class="solo-lector">Buscar por ciudad, barrio o tipo</label>
+      <!-- Casilla: muestra el texto guardado y avisa cada vez que se escribe -->
       <input id="texto" type="search" [value]="texto()" (input)="actualizarTexto($event)"
              placeholder="Ciudad, barrio, tipo de inmueble..." autocomplete="off">
     </div>
   </div>
 </section>
 
+<!-- Dos columnas: casas y panel de ubicación -->
 <div class="contenedor diseno">
+  <!-- Columna de las casas -->
   <div class="principal">
+    <!-- Botones de filtro: recibe el elegido y avisa cuando cambia -->
     <app-filtros [seleccionado]="filtro()" (cambio)="cambiarFiltro($event)" />
 
+    <!-- Cuántas casas hay; aria-live lo lee el lector de pantalla cuando cambia -->
     <p class="conteo" aria-live="polite">
+      <!-- Número y texto en singular o plural -->
       {{ resultados().length }} {{ resultados().length === 1 ? 'propiedad encontrada' : 'propiedades encontradas' }}
+      <!-- Si hay ubicación, avisa que están ordenadas por cercanía -->
       @if (ubicacion()) { · ordenadas por cercanía }
     </p>
 
+    <!-- Si hay resultados, una tarjeta por cada casa -->
     @if (resultados().length > 0) {
       <div class="rejilla">
+        <!-- track usa el id para no redibujar tarjetas sin necesidad -->
         @for (r of resultados(); track r.propiedad.id) {
+          <!-- Tarjeta con la casa y su distancia -->
           <app-tarjeta-propiedad [propiedad]="r.propiedad" [distanciaKm]="r.distanciaKm" />
         }
       </div>
     } @else {
+      <!-- Si no hay resultados -->
       <p class="vacio">No encontramos propiedades con esa búsqueda. Prueba con otra ciudad o quita el filtro.</p>
     }
   </div>
 
+  <!-- Panel lateral de ubicación -->
   <aside class="panel ubicacion" aria-labelledby="geo-titulo">
+    <!-- Título con ícono de pin -->
     <h2 id="geo-titulo"><app-icono nombre="ubicacion" /> Cerca de ti</h2>
+    <!-- Aviso de privacidad -->
     <p class="ayuda">Usamos tu ubicación para ordenar las propiedades por distancia. No la guardamos.</p>
 
+    <!-- Si ya dio la ubicación; "yo" es su ubicación -->
     @if (ubicacion(); as yo) {
+      <!-- Si hay una casa más cercana, la muestra -->
       @if (masCercana(); as cercana) {
         <p class="alerta alerta-exito">
           La más cercana es <strong>{{ cercana.propiedad.titulo }}</strong>,
-          en {{ cercana.propiedad.barrio }} ({{ cercana.propiedad.ciudad }}), a {{ cercana.distanciaKm?.toFixed(1) }} km.
+          en {{ cercana.propiedad.barrio }} ({{ cercana.propiedad.ciudad }}),
+          a {{ cercana.distanciaKm?.toFixed(1) }} km.
         </p>
       }
+      <!-- Mapa con la ubicación de la persona -->
       <app-mapa [lat]="yo.lat" [lng]="yo.lng" titulo="Mapa con tu ubicación" />
+      <!-- Qué tan exacta es, sin decimales -->
       <p class="ayuda">Precisión aproximada: {{ yo.precision.toFixed(0) }} metros.</p>
+      <!-- Botón para quitar la ubicación -->
       <button type="button" class="boton boton-claro boton-ancho" (click)="quitarUbicacion()">Quitar mi ubicación</button>
     } @else {
-      <button type="button" class="boton boton-naranja boton-ancho" (click)="usarMiUbicacion()"
-              [disabled]="buscandoUbicacion()">
+      <!-- Si no la ha dado: botón para pedirla; desactivado mientras busca -->
+      <button type="button" class="boton boton-naranja boton-ancho"
+              (click)="usarMiUbicacion()" [disabled]="buscandoUbicacion()">
         <app-icono nombre="ubicacion" [tamano]="18" />
+        <!-- Cambia el texto mientras busca -->
         {{ buscandoUbicacion() ? 'Buscando tu ubicación...' : 'Usar mi ubicación' }}
       </button>
     }
 
+    <!-- Si hubo error (por ejemplo, tocó Bloquear), alerta roja -->
     @if (errorUbicacion()) {
       <p class="alerta alerta-error" role="alert">{{ errorUbicacion() }}</p>
     }

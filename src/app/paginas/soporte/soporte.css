@@ -1,77 +1,90 @@
+/* Tarjetas de ayuda (correo, teléfono, horario...) en rejilla */
 .ayudas {
-  list-style: none;
-  margin: var(--espacio-l) 0 0;
+  list-style: none; /* sin puntos de lista */
+  margin: var(--espacio-l) 0 0; /* espacio solo arriba */
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* las que quepan, mínimo 220px */
   gap: var(--espacio-m);
 }
 
+/* Cada tarjeta de ayuda: cosas una debajo de la otra */
 .ayudas li {
   display: flex;
   flex-direction: column;
   gap: var(--espacio-xs);
 }
 
+/* Título de cada tarjeta */
 .ayudas h2 {
   font-size: 1rem;
 }
 
+/* Texto de cada tarjeta en gris; corta palabras largas como correos */
 .ayudas p {
   color: var(--texto-suave);
   font-size: 0.88rem;
   word-break: break-word;
 }
 
+/* Cuadrito rosa donde va el ícono */
 .icono {
   display: grid;
-  place-items: center;
+  place-items: center; /* ícono en el centro */
   width: 40px;
   height: 40px;
   margin-bottom: var(--espacio-s);
   border-radius: var(--radio-s);
-  background: var(--rosa-suave);
-  color: var(--rosa);
+  background: var(--rosa-suave); /* fondo rosa clarito */
+  color: var(--rosa); /* ícono rosa */
 }
 
+/* Dos columnas: formulario (más ancho) a la izquierda y parte legal a la derecha */
 .diseno {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); /* la izquierda es un poco más ancha */
   gap: var(--espacio-l);
-  align-items: start;
+  align-items: start; /* cada columna empieza arriba */
   margin-top: var(--espacio-l);
 }
 
+/* Títulos de las dos columnas */
 .diseno h2 {
   font-size: 1.1rem;
   margin-bottom: var(--espacio-m);
 }
 
+/* Si el mensaje de error está vacío, no ocupa espacio */
 .error:empty {
   display: none;
 }
 
+/* El botón de enviar queda a la izquierda, no de todo el ancho */
 .formulario .boton {
   align-self: flex-start;
 }
 
+/* Parte legal (términos, privacidad): bloques uno debajo del otro */
 .legal {
   display: flex;
   flex-direction: column;
   gap: var(--espacio-s);
 }
 
+/* El título que se toca para abrir cada bloque legal */
 summary {
-  font-weight: 600;
-  cursor: pointer;
-  padding: var(--espacio-s) 0;
+  font-weight: 600; /* semi-negrita */
+  cursor: pointer; /* manito */
+  padding: var(--espacio-s) 0; /* espacio arriba y abajo */
 }
 
+/* El texto que aparece al abrir */
 details p {
-  color: var(--texto-suave);
+  color: var(--texto-suave); /* gris */
   font-size: 0.9rem;
 }
 
+/* Responsive: tablet y celular, una sola columna */
 @media (max-width: 900px) {
   .diseno {
     grid-template-columns: minmax(0, 1fr);

@@ -1,51 +1,70 @@
+<!-- Página del formulario -->
 <section class="pagina-form">
+  <!-- Tarjeta blanca del login -->
   <div class="panel tarjeta-form">
+    <!-- Etiqueta, título y frase -->
     <p class="etiqueta">Iniciar sesión</p>
     <h1>Bienvenido de nuevo</h1>
     <p class="intro">Ingresa para publicar, guardar propiedades y contactar dueños.</p>
 
+    <!-- Aviso verde: viene de registrarse -->
     @if (registrado()) {
       <p class="alerta alerta-exito" role="status">¡Cuenta creada! Ahora inicia sesión con tu contraseña.</p>
     }
+    <!-- Aviso azul: el guard lo mandó aquí -->
     @if (volver()) {
       <p class="alerta alerta-info" role="status">Debes iniciar sesión para entrar a esa página.</p>
     }
+    <!-- Aviso rojo: correo o contraseña incorrectos -->
     @if (errorCredenciales()) {
       <p class="alerta alerta-error" role="alert">El correo o la contraseña no coinciden con ninguna cuenta registrada.</p>
     }
 
+    <!-- Formulario; al enviarlo llama a ingresar(); novalidate apaga los avisos del navegador -->
     <form class="formulario" [formGroup]="form" (ngSubmit)="ingresar()" novalidate>
+      <!-- Campo correo -->
       <div class="campo">
         <label for="login-email">Correo electrónico</label>
-        <input id="login-email" type="email" formControlName="email" autocomplete="username" inputmode="email"
+        <!-- Conectado al campo "email"; aria-invalid avisa al lector de pantalla si está mal -->
+        <input id="login-email" type="email" formControlName="email"
+               autocomplete="username" inputmode="email"
                [attr.aria-invalid]="invalido('email')" aria-describedby="login-email-error">
+        <!-- Mensaje de error del correo -->
         <span id="login-email-error" class="error" aria-live="polite">
           @if (invalido('email')) {
+            <!-- Vacío o mal escrito -->
             @if (form.controls.email.hasError('required')) { Escribe tu correo. }
             @else { Escribe un correo válido. }
           }
         </span>
       </div>
 
+      <!-- Campo contraseña -->
       <div class="campo">
         <label for="login-clave">Contraseña</label>
-        <input id="login-clave" type="password" formControlName="clave" autocomplete="current-password"
+        <!-- type="password" esconde lo que se escribe -->
+        <input id="login-clave" type="password" formControlName="clave"
+               autocomplete="current-password"
                [attr.aria-invalid]="invalido('clave')" aria-describedby="login-clave-error">
+        <!-- Mensaje de error de la contraseña -->
         <span id="login-clave-error" class="error" aria-live="polite">
           @if (invalido('clave')) { Escribe tu contraseña. }
         </span>
       </div>
 
+      <!-- Casilla para recordar el correo con una cookie -->
       <label class="casilla">
         <input type="checkbox" formControlName="recordar">
         <span>Recordar mi correo en este navegador (guarda una cookie por 30 días)</span>
       </label>
 
+      <!-- Botón: desactivado si el formulario está mal o mientras entra -->
       <button type="submit" class="boton boton-naranja boton-ancho" [disabled]="form.invalid || enviando()">
         {{ enviando() ? 'Ingresando...' : 'Iniciar sesión' }}
       </button>
     </form>
 
+    <!-- Enlace al registro -->
     <p class="cambio">¿No tienes cuenta? <a routerLink="/registro">Crea una gratis</a></p>
   </div>
 </section>

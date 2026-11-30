@@ -1,3 +1,4 @@
+<!-- Cabecera azul de la página -->
 <section class="cabecera-pagina" aria-labelledby="publicar-titulo">
   <div class="contenedor">
     <p class="etiqueta">Publicar</p>
@@ -7,33 +8,43 @@
 </section>
 
 <div class="contenedor contenido">
+  <!-- Si ya se publico: pantalla de confirmación (la casa nueva se guarda en "p") -->
   @if (publicada(); as p) {
     <section class="panel confirmacion" role="status" aria-labelledby="confirmacion-titulo">
+      <!-- Círculo verde con chulito -->
       <span class="check"><app-icono nombre="check" [tamano]="32" /></span>
       <h2 id="confirmacion-titulo">¡Tu publicación está activa!</h2>
+      <!-- Si eligió un plan de pago, también sale en destacadas -->
       <p>«{{ p.titulo }}» ya aparece en Buscar{{ p.destacada ? ' y en Propiedades destacadas' : '' }}.</p>
       <div class="botones">
+        <!-- Va al detalle de la casa nueva -->
         <a [routerLink]="['/propiedad', p.id]" class="boton boton-naranja">Ver mi publicación</a>
         <a routerLink="/mi-cuenta" class="boton boton-claro">Ir a Mi Cuenta</a>
+        <!-- Limpia todo para publicar otra -->
         <button type="button" class="boton boton-claro" (click)="publicarOtra()">Publicar otra</button>
       </div>
     </section>
   } @else {
+    <!-- Formulario; al enviarlo llama a publicar(); novalidate apaga los avisos del navegador -->
     <form class="formulario" [formGroup]="form" (ngSubmit)="publicar()" novalidate>
       <!-- 1. Datos básicos -->
       <fieldset class="panel grupo">
         <legend>1. Datos básicos</legend>
 
+        <!-- Título del anuncio -->
         <div class="campo">
           <label for="titulo">Título del anuncio</label>
           <input id="titulo" type="text" formControlName="titulo" placeholder="Ej: Apartamento con vista en Palermo"
                  [attr.aria-invalid]="invalido('titulo')" aria-describedby="titulo-error">
+          <!-- Error si está mal y ya lo tocó -->
           <span id="titulo-error" class="error">
             @if (invalido('titulo')) { El título debe tener entre 8 y 70 caracteres. }
           </span>
         </div>
 
+        <!-- Fila: tipo, operación y precio -->
         <div class="fila-campos">
+          <!-- Lista para elegir el tipo -->
           <div class="campo">
             <label for="tipo">Tipo de inmueble</label>
             <select id="tipo" formControlName="tipo">
@@ -42,6 +53,7 @@
               <option value="local">Local</option>
             </select>
           </div>
+          <!-- Arrendar o vender -->
           <div class="campo">
             <label for="operacion">Lo quiero</label>
             <select id="operacion" formControlName="operacion">
@@ -49,6 +61,7 @@
               <option value="venta">Vender</option>
             </select>
           </div>
+          <!-- Precio; inputmode="numeric" saca el teclado de números en el celular -->
           <div class="campo">
             <label for="precio">Precio (COP)</label>
             <input id="precio" type="number" formControlName="precio" min="100000" inputmode="numeric"
@@ -59,7 +72,9 @@
           </div>
         </div>
 
+        <!-- Fila: ciudad y barrio -->
         <div class="fila-campos">
+          <!-- Una opción por cada ciudad de la lista del .ts -->
           <div class="campo">
             <label for="ciudad">Ciudad</label>
             <select id="ciudad" formControlName="ciudad">
@@ -68,6 +83,7 @@
               }
             </select>
           </div>
+          <!-- Barrio -->
           <div class="campo">
             <label for="barrio">Barrio</label>
             <input id="barrio" type="text" formControlName="barrio" autocomplete="address-level3"
@@ -78,6 +94,7 @@
           </div>
         </div>
 
+        <!-- Fila: dormitorios, baños y área -->
         <div class="fila-campos">
           <div class="campo">
             <label for="habitaciones">Dormitorios</label>
@@ -97,6 +114,7 @@
           </div>
         </div>
 
+        <!-- Descripción (texto largo) -->
         <div class="campo">
           <label for="descripcion">Descripción</label>
           <textarea id="descripcion" formControlName="descripcion"
@@ -112,35 +130,48 @@
       <fieldset class="panel grupo">
         <legend>2. Fotos y multimedia</legend>
 
+        <!-- Zona para soltar fotos; se pone naranja mientras se arrastra encima -->
         <div class="zona" [class.activa]="arrastrandoArchivo()"
              (dragover)="alArrastrarEncima($event)" (dragleave)="alSalir()" (drop)="alSoltar($event)">
           <app-icono nombre="imagen" [tamano]="40" />
           <p><strong>Arrastra tus fotos aquí</strong></p>
           <p class="ayuda">o</p>
+          <!-- El label hace de botón y abre el input de archivos escondido -->
           <label for="fotos" class="boton boton-claro">Elegir fotos</label>
           <input id="fotos" type="file" accept="image/*" multiple class="solo-lector" (change)="alElegir($event)">
           <p class="ayuda">Máximo 10 imágenes. La primera será la portada.</p>
         </div>
 
+        <!-- Mientras se comprimen las fotos -->
         @if (procesandoFotos()) {
           <p class="ayuda" role="status">Preparando fotos…</p>
         }
+        <!-- Aviso rojo (ej. más de 10 fotos o un archivo que no es imagen) -->
         @if (avisoFotos()) {
           <p class="alerta alerta-error" role="alert">{{ avisoFotos() }}</p>
         }
 
+        <!-- Si hay fotos: lista que se puede ordenar arrastrando (CDK) -->
         @if (fotos().length > 0) {
           <p class="ayuda">Arrastra las fotos (con el mouse o con el dedo) para cambiar el orden.</p>
+          <!-- cdkDropList: la lista; al soltar llama a reordenar() -->
           <ul class="fotos" cdkDropList cdkDropListOrientation="mixed" (cdkDropListDropped)="reordenar($event)"
               aria-label="Fotos subidas">
+            <!-- i: posición; primera y ultima: si es la primera o la última foto -->
             @for (foto of fotos(); track foto.id; let i = $index, primera = $first, ultima = $last) {
+              <!-- cdkDrag: cada foto se puede arrastrar -->
               <li class="foto" cdkDrag>
                 <img [src]="foto.url" [alt]="'Foto ' + (i + 1) + ': ' + foto.nombre">
+                <!-- Sello "Portada" solo en la primera -->
                 @if (primera) { <span class="portada">Portada</span> }
                 <div class="controles">
+                  <!-- Ícono de agarrar (solo decorativo) -->
                   <span class="agarre" aria-hidden="true"><app-icono nombre="agarrar" [tamano]="16" /></span>
+                  <!-- Mover a la izquierda; desactivado en la primera -->
                   <button type="button" (click)="mover(i, -1)" [disabled]="primera" [attr.aria-label]="'Mover foto ' + (i + 1) + ' a la izquierda'">◀</button>
+                  <!-- Mover a la derecha; desactivado en la última -->
                   <button type="button" (click)="mover(i, 1)" [disabled]="ultima" [attr.aria-label]="'Mover foto ' + (i + 1) + ' a la derecha'">▶</button>
+                  <!-- Quitar la foto -->
                   <button type="button" (click)="quitarFoto(foto)" [attr.aria-label]="'Quitar foto ' + (i + 1)">
                     <app-icono nombre="papelera" [tamano]="16" />
                   </button>
@@ -155,8 +186,10 @@
       <fieldset class="panel grupo">
         <legend>3. Elige tu plan</legend>
         <div class="planes">
+          <!-- Una tarjeta por plan; la elegida se pone naranja -->
           @for (plan of planes; track plan.valor) {
             <label class="plan" [class.elegido]="form.controls.plan.value === plan.valor">
+              <!-- Circulito para elegir (solo uno a la vez) -->
               <input type="radio" formControlName="plan" [value]="plan.valor">
               <span class="plan-nombre">{{ plan.nombre }}</span>
               <span class="plan-precio">{{ plan.precio }}</span>
@@ -166,10 +199,12 @@
         </div>
       </fieldset>
 
+      <!-- Aviso rojo si algo falló al publicar -->
       @if (errorPublicar()) {
         <p class="alerta alerta-error" role="alert">{{ errorPublicar() }}</p>
       }
 
+      <!-- Botón Publicar: desactivado si falta algo, no hay fotos, o está procesando -->
       <button type="submit" class="boton boton-naranja enviar"
               [disabled]="form.invalid || fotos().length === 0 || procesandoFotos() || enviando()">
         {{ enviando() ? 'Publicando...' : 'Publicar inmueble' }}

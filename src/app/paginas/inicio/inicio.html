@@ -1,19 +1,29 @@
+<!-- Franja azul de arriba -->
 <section class="hero" aria-labelledby="hero-titulo">
   <div class="contenedor">
+    <!-- Saludo con el nombre (o visitante) -->
     <p class="etiqueta">Hola, {{ saludo() }}</p>
+    <!-- Título -->
     <h1 id="hero-titulo">¿Qué estas buscando hoy?</h1>
+    <!-- Frase debajo del título -->
     <p class="subtitulo">Encuentra la propiedad ideal directamente del dueño. Sin comisión.</p>
 
+    <!-- Buscador: formulario; al enviarlo llama a buscar() -->
     <form class="buscador" role="search" [formGroup]="buscador" (ngSubmit)="buscar()">
+      <!-- Lupa -->
       <app-icono nombre="buscar" [tamano]="18" />
+      <!-- Nombre del campo, solo para lectores de pantalla -->
       <label for="busqueda" class="solo-lector">Buscar inmueble</label>
+      <!-- Casilla conectada al campo "texto" del formulario -->
       <input id="busqueda" type="search" formControlName="texto" autocomplete="off"
              placeholder="Ciudad, barrio, tipo de inmueble...">
+      <!-- Botón redondo naranja que envía el formulario -->
       <button type="submit" class="ir" aria-label="Buscar"><app-icono nombre="entrar" [tamano]="18" /></button>
     </form>
   </div>
 </section>
 
+<!-- Franja de filtros: recibe el elegido y avisa cuando cambia -->
 <div class="franja-filtros">
   <div class="contenedor">
     <app-filtros [seleccionado]="filtro()" (cambio)="cambiarFiltro($event)" />
@@ -21,13 +31,18 @@
 </div>
 
 <div class="contenedor">
+  <!-- Secciones principales -->
   <section class="bloque" aria-labelledby="secciones-titulo">
     <h2 id="secciones-titulo" class="titulo-seccion">Secciones principales</h2>
     <ul class="secciones">
+      <!-- Una tarjeta por sección -->
       @for (seccion of secciones; track seccion.ruta) {
         <li>
+          <!-- La tarjeta es un enlace a su página -->
           <a [routerLink]="seccion.ruta" class="seccion">
+            <!-- Cuadrito de color con el ícono -->
             <span class="icono" [class]="seccion.color"><app-icono [nombre]="seccion.icono" /></span>
+            <!-- Nombre y frase de la sección -->
             <span class="nombre">{{ seccion.titulo }}</span>
             <span class="detalle">{{ seccion.texto }}</span>
           </a>
@@ -36,12 +51,15 @@
     </ul>
   </section>
 
+  <!-- Propiedades destacadas -->
   <section class="bloque destacadas" aria-labelledby="destacadas-titulo">
+    <!-- Título a la izquierda y "Ver todas" a la derecha -->
     <div class="encabezado">
       <h2 id="destacadas-titulo" class="titulo-seccion">Propiedades destacadas</h2>
       <a routerLink="/buscar" class="ver-todas">Ver todas <app-icono nombre="flechas" [tamano]="14" /></a>
     </div>
 
+    <!-- Si hay destacadas, una tarjeta por casa -->
     @if (destacadas().length > 0) {
       <div class="rejilla">
         @for (propiedad of destacadas(); track propiedad.id) {
@@ -49,6 +67,7 @@
         }
       </div>
     } @else {
+      <!-- Si el filtro deja cero -->
       <p class="vacio">No hay propiedades destacadas con este filtro. <a routerLink="/buscar">Busca en todas</a>.</p>
     }
   </section>

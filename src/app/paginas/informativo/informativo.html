@@ -1,19 +1,31 @@
+<!-- Cabecera azul de la página; se nombra con el título h1 -->
 <section class="cabecera-pagina" aria-labelledby="info-titulo">
   <div class="contenedor">
+    <!-- Etiqueta naranja pequeña -->
     <p class="etiqueta">Informativo</p>
+    <!-- Título principal -->
     <h1 id="info-titulo">Todo lo que necesitas saber</h1>
+    <!-- Frase debajo del título -->
     <p>Cómo funciona Dueño a Dueño, cuánto cuesta y respuestas a las dudas más comunes.</p>
   </div>
 </section>
 
+<!-- Contenido centrado -->
 <div class="contenedor">
+
+  <!-- Sección "Cómo funciona" -->
   <section class="bloque" aria-labelledby="como-titulo">
     <h2 id="como-titulo" class="titulo-seccion">Cómo funciona</h2>
+    <!-- Lista numerada porque son pasos en orden -->
     <ol class="pasos">
+      <!-- Una tarjeta por paso; i es la posición (empieza en 0) -->
       @for (paso of pasos; track paso.titulo; let i = $index) {
         <li class="panel">
+          <!-- Número del paso: i + 1 para que empiece en 1 -->
           <span class="numero">{{ i + 1 }}</span>
+          <!-- Ícono del paso -->
           <app-icono [nombre]="paso.icono" [tamano]="28" />
+          <!-- Título y texto del paso -->
           <h3>{{ paso.titulo }}</h3>
           <p>{{ paso.texto }}</p>
         </li>
@@ -21,38 +33,55 @@
     </ol>
   </section>
 
+  <!-- Sección de planes; id="planes" permite llegar con el enlace #planes -->
   <section id="planes" class="bloque" aria-labelledby="planes-titulo">
     <h2 id="planes-titulo" class="titulo-seccion">Planes y precios</h2>
     <div class="planes">
+      <!-- Una tarjeta por plan -->
       @for (plan of planes; track plan.nombre) {
+        <!-- Si es el recomendado, recibe la clase recomendado (borde naranja) -->
         <article class="panel plan" [class.recomendado]="plan.recomendado">
-          @if (plan.recomendado) { <span class="sello">Recomendado</span> }
+          <!-- Sello solo en el recomendado -->
+          @if (plan.recomendado) {
+            <span class="sello">Recomendado</span>
+          }
+          <!-- Nombre y precio del plan -->
           <h3>{{ plan.nombre }}</h3>
           <p class="precio">{{ plan.precio }}</p>
+          <!-- Lo que incluye el plan -->
           <ul>
+            <!-- Un chulito por cada beneficio -->
             @for (beneficio of plan.beneficios; track beneficio) {
               <li><app-icono nombre="check" [tamano]="16" /> {{ beneficio }}</li>
             }
           </ul>
-          <a routerLink="/publicar" class="boton boton-ancho" [class.boton-naranja]="plan.recomendado"
+          <!-- Botón a Publicar: naranja si es recomendado, blanco si no -->
+          <a routerLink="/publicar" class="boton boton-ancho"
+             [class.boton-naranja]="plan.recomendado"
              [class.boton-claro]="!plan.recomendado">Elegir {{ plan.nombre }}</a>
         </article>
       }
     </div>
   </section>
 
+  <!-- Sección de preguntas frecuentes -->
   <section class="bloque" aria-labelledby="faq-titulo">
     <h2 id="faq-titulo" class="titulo-seccion">Preguntas frecuentes</h2>
     <div class="faq">
+      <!-- Una pregunta por cada elemento de la lista -->
       @for (p of preguntas; track p.pregunta) {
+        <!-- details: se abre y se cierra solo, sin código -->
         <details class="panel">
+          <!-- La pregunta que se toca para abrir -->
           <summary>{{ p.pregunta }}</summary>
+          <!-- La respuesta que aparece al abrir -->
           <p>{{ p.respuesta }}</p>
         </details>
       }
     </div>
   </section>
 
+  <!-- Sección "Nosotros" con texto fijo -->
   <section class="bloque panel nosotros" aria-labelledby="nosotros-titulo">
     <h2 id="nosotros-titulo">Nosotros</h2>
     <p>

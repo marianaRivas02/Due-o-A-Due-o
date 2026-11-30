@@ -1,85 +1,97 @@
+/* Barra de búsqueda: blanca, redonda y centrada */
 .buscador {
-  display: flex;
-  align-items: center;
-  gap: var(--espacio-s);
-  max-width: 600px;
-  margin: 1.2rem auto 0;
-  padding: 0 1rem;
-  background: #fff;
-  border-radius: var(--radio-pill);
-  color: var(--texto-suave);
+  display: flex; /* ícono y casilla en una fila */
+  align-items: center; /* centrados de arriba a abajo */
+  gap: var(--espacio-s); /* espacio entre el ícono y la casilla */
+  max-width: 600px; /* no más ancha que esto */
+  margin: 1.2rem auto 0; /* espacio arriba y centrada a los lados */
+  padding: 0 1rem; /* espacio por dentro a los lados */
+  background: #fff; /* fondo blanco */
+  border-radius: var(--radio-pill); /* forma de pastilla */
+  color: var(--texto-suave); /* gris para el ícono */
 }
 
+/* La casilla donde se escribe */
 .buscador input {
-  flex: 1;
-  min-width: 0;
-  min-height: 44px;
-  border: 0;
-  outline: 0;
-  color: var(--texto);
+  flex: 1; /* ocupa todo el espacio que sobra en la barra */
+  min-width: 0; /* deja que se encoja en pantallas pequeñas */
+  min-height: 44px; /* fácil de tocar en celular */
+  border: 0; /* sin borde propio */
+  outline: 0; /* sin borde al hacer clic; el borde lo pone la barra */
+  color: var(--texto); /* color del texto escrito */
 }
 
+/* Mientras se escribe en la barra: borde naranja alrededor */
 .buscador:focus-within {
   outline: 3px solid var(--naranja);
-  outline-offset: 2px;
+  outline-offset: 2px; /* un poquito separado de la barra */
 }
 
+/* Dos columnas: casas a la izquierda, ubicación a la derecha */
 .diseno {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
-  gap: var(--espacio-l);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) 340px; /* izquierda flexible, derecha de 340px */
+  gap: var(--espacio-l); /* espacio entre columnas */
+  align-items: start; /* cada columna empieza arriba */
   margin-top: var(--espacio-l);
 }
 
+/* Texto que dice cuántas casas se encontraron */
 .conteo {
-  color: var(--texto-suave);
-  font-size: 0.85rem;
-  margin: var(--espacio-m) 0;
+  color: var(--texto-suave); /* gris */
+  font-size: 0.85rem; /* letra pequeña */
+  margin: var(--espacio-m) 0; /* espacio arriba y abajo */
 }
 
+/* Rejilla de tarjetas: las que quepan por fila, mínimo 260px cada una */
 .rejilla {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: var(--espacio-m);
+  gap: var(--espacio-m); /* espacio entre tarjetas */
 }
 
+/* Mensaje cuando no hay resultados */
 .vacio {
   padding: var(--espacio-l);
-  background: var(--superficie);
-  border-radius: var(--radio-m);
-  color: var(--texto-suave);
+  background: var(--superficie); /* fondo blanco */
+  border-radius: var(--radio-m); /* esquinas redondeadas */
+  color: var(--texto-suave); /* texto gris */
 }
 
+/* Panel de ubicación: se queda quieto al bajar la página */
 .ubicacion {
-  position: sticky;
-  top: 84px;
+  position: sticky; /* pegado mientras se hace scroll */
+  top: 84px; /* se detiene debajo del navbar */
   display: flex;
-  flex-direction: column;
+  flex-direction: column; /* cosas una debajo de la otra */
   gap: var(--espacio-m);
 }
 
+/* Título del panel de ubicación, con ícono, en naranja */
 .ubicacion h2 {
-  display: flex;
+  display: flex; /* ícono y texto en una fila */
   align-items: center;
   gap: var(--espacio-s);
   font-size: 1.05rem;
   color: var(--naranja);
 }
 
+/* Texto de ayuda pequeño y gris */
 .ayuda {
   color: var(--texto-suave);
   font-size: 0.82rem;
 }
 
+/* Responsive: en pantallas de 900px o menos (tablet y celular) */
 @media (max-width: 900px) {
+  /* Una sola columna */
   .diseno {
     grid-template-columns: minmax(0, 1fr);
   }
 
   /* En celular el panel de ubicación va primero */
   .ubicacion {
-    position: static;
-    order: -1;
+    position: static; /* ya no se queda pegado */
+    order: -1; /* pasa arriba de las casas */
   }
 }

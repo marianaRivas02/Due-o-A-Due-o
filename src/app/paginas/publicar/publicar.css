@@ -1,16 +1,19 @@
+/* Contenido de la página, no más ancho que 900px */
 .contenido {
   max-width: 900px;
   margin-top: var(--espacio-l);
 }
 
+/* Cada grupo del formulario (datos, ubicación, fotos, plan) */
 .grupo {
-  border: 0;
+  border: 0; /* sin el borde que trae por defecto */
   margin: 0;
   display: flex;
-  flex-direction: column;
+  flex-direction: column; /* campos uno debajo del otro */
   gap: var(--espacio-m);
 }
 
+/* Título de cada grupo */
 legend {
   float: left; /* hace que el legend quede dentro del panel */
   width: 100%;
@@ -19,78 +22,85 @@ legend {
   margin-bottom: var(--espacio-s);
 }
 
+/* Si el mensaje de error está vacío, no ocupa espacio */
 .error:empty {
   display: none;
 }
 
+/* Texto de ayuda pequeño y gris */
 .ayuda {
   color: var(--texto-suave);
   font-size: 0.82rem;
 }
 
-/* ===== Zona para soltar archivos ===== */
+/* Zona para soltar las fotos: recuadro con borde punteado */
 .zona {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: center; /* todo centrado */
   gap: var(--espacio-s);
   padding: var(--espacio-xl) var(--espacio-m);
-  border: 2px dashed #b8c2d6;
+  border: 2px dashed #b8c2d6; /* borde punteado gris */
   border-radius: var(--radio-m);
-  background: var(--fondo);
+  background: var(--fondo); /* gris clarito */
   color: var(--texto-suave);
   text-align: center;
-  transition: background-color 0.15s, border-color 0.15s;
+  transition: background-color 0.15s, border-color 0.15s; /* cambio de color suave */
 }
 
-/* Retroalimentación visual mientras se arrastra encima */
+/* Mientras se arrastra una foto encima: se pone naranja */
 .zona.activa {
   border-color: var(--naranja);
   background: var(--naranja-suave);
   color: var(--naranja);
 }
 
+/* El texto "elige tus fotos" se puede tocar */
 .zona label {
-  cursor: pointer;
+  cursor: pointer; /* manito */
 }
 
+/* Si se llega con el teclado: borde azul */
 .zona:focus-within label {
   outline: 3px solid var(--azul-claro);
   outline-offset: 2px;
 }
 
-/* Fotos ordenables  */
+/* Lista de fotos que se pueden ordenar */
 .fotos {
-  list-style: none;
+  list-style: none; /* sin puntos de lista */
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
+  display: flex; /* en fila */
+  flex-wrap: wrap; /* si no caben, bajan */
   gap: var(--espacio-m);
 }
 
+/* Cada foto: tarjetita blanca que se puede agarrar */
 .foto {
-  position: relative;
+  position: relative; /* para poder poner el sello "Portada" encima */
   width: 150px;
   border-radius: var(--radio-s);
-  overflow: hidden;
+  overflow: hidden; /* la imagen no se sale de las esquinas */
   background: var(--superficie);
   box-shadow: var(--sombra);
-  cursor: grab;
-  touch-action: none;
+  cursor: grab; /* manito de agarrar */
+  touch-action: none; /* en celular, arrastrar no mueve la página */
 }
 
+/* Imagen de la foto */
 .foto img {
   width: 100%;
   height: 100px;
-  object-fit: cover;
-  pointer-events: none;
+  object-fit: cover; /* llena sin deformarse */
+  pointer-events: none; /* para que al arrastrar se mueva la tarjeta, no la imagen */
 }
 
+/* Sello naranja "Portada" en la primera foto */
 .portada {
-  position: absolute;
-  top: 6px;
-  left: 6px;
+  position: absolute; /* encima de la foto */
+  top: 6px; /* esquina de arriba */
+  left: 6px; /* a la izquierda */
   padding: 0.1rem 0.4rem;
   border-radius: 3px;
   background: var(--naranja);
@@ -99,16 +109,18 @@ legend {
   font-weight: 700;
 }
 
+/* Fila de botoncitos debajo de cada foto (mover y quitar) */
 .controles {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-between; /* repartidos a los lados */
   padding: 0.25rem 0.35rem;
 }
 
+/* Cada botoncito: cuadrado, sin fondo */
 .controles button {
   display: grid;
-  place-items: center;
+  place-items: center; /* ícono en el centro */
   min-width: 30px;
   height: 30px;
   border: 0;
@@ -118,83 +130,96 @@ legend {
   cursor: pointer;
 }
 
+/* Al pasar el mouse: fondo gris y ícono oscuro */
 .controles button:hover:not(:disabled) {
   background: var(--fondo);
   color: var(--texto);
 }
 
+/* Botón desactivado (ej. "mover a la izquierda" en la primera foto) */
 .controles button:disabled {
   opacity: 0.3;
 }
 
+/* Ícono de agarrar en gris */
 .agarre {
   color: var(--texto-suave);
 }
 
 /* Clases que pone Angular CDK mientras se arrastra */
+/* La foto que va en la mano: sombra fuerte y un poquito inclinada */
 .foto.cdk-drag-preview {
   box-shadow: var(--sombra-alta);
   transform: rotate(2deg);
 }
 
+/* El hueco donde va a caer: transparente y con borde punteado naranja */
 .foto.cdk-drag-placeholder {
   opacity: 0.35;
   outline: 2px dashed var(--naranja);
 }
 
+/* Las demás fotos se corren suavecito para hacer espacio */
 .fotos.cdk-drop-list-dragging .foto:not(.cdk-drag-placeholder) {
   transition: transform 0.2s;
 }
 
-/* Planes */
+/* Planes: tarjetas en rejilla, mínimo 200px cada una */
 .planes {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: var(--espacio-m);
 }
 
+/* Cada plan: tarjeta con borde que se puede tocar */
 .plan {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
   padding: var(--espacio-m);
-  border: 2px solid var(--borde);
+  border: 2px solid var(--borde); /* borde gris */
   border-radius: var(--radio-m);
   cursor: pointer;
 }
 
+/* El circulito para elegir, en naranja */
 .plan input {
   accent-color: var(--naranja);
   width: 18px;
   height: 18px;
 }
 
+/* Plan elegido: borde y fondo naranja */
 .plan.elegido {
   border-color: var(--naranja);
   background: var(--naranja-suave);
 }
 
+/* Si se llega con el teclado: borde azul */
 .plan:focus-within {
   outline: 3px solid var(--azul-claro);
   outline-offset: 2px;
 }
 
+/* Nombre del plan en negrita */
 .plan-nombre {
   font-weight: 700;
 }
 
+/* Precio del plan, naranja y grande */
 .plan-precio {
   color: var(--naranja);
   font-weight: 800;
   font-size: 1.1rem;
 }
 
+/* Botón "Publicar": a la derecha */
 .enviar {
   align-self: flex-end;
   min-width: 220px;
 }
 
-/* ===== Confirmación ===== */
+/* Pantalla de "¡Publicado!": todo centrado */
 .confirmacion {
   display: flex;
   flex-direction: column;
@@ -204,28 +229,33 @@ legend {
   padding: var(--espacio-xl);
 }
 
+/* Círculo verde con el chulito */
 .check {
   display: grid;
-  place-items: center;
+  place-items: center; /* chulito en el centro */
   width: 64px;
   height: 64px;
-  border-radius: 50%;
+  border-radius: 50%; /* círculo */
   background: var(--verde-suave);
   color: var(--verde);
 }
 
+/* Botones de la confirmación, centrados */
 .botones {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: wrap; /* si no caben, bajan */
   justify-content: center;
   gap: var(--espacio-s);
 }
 
+/* Responsive: en celular */
 @media (max-width: 640px) {
+  /* 2 fotos por fila */
   .foto {
     width: calc(50% - var(--espacio-m) / 2);
   }
 
+  /* Botón "Publicar" de todo el ancho */
   .enviar {
     width: 100%;
   }

@@ -1,24 +1,31 @@
+<!-- Fondo de la página (franja azul arriba, gris abajo) -->
 <section class="pagina-form">
+  <!-- Tarjeta blanca centrada -->
   <div class="panel tarjeta-form">
     <p class="etiqueta">Crear cuenta</p>
     <h1>Únete a Dueño a Dueño</h1>
     <p class="intro">Publica o encuentra inmuebles sin pagar comisión.</p>
 
+    <!-- Aviso rojo si algo falla al registrar -->
     @if (errorGeneral()) {
       <p class="alerta alerta-error" role="alert">{{ errorGeneral() }}</p>
     }
 
+    <!-- Formulario; al enviarlo llama a enviar(); novalidate apaga los avisos del navegador -->
     <form class="formulario" [formGroup]="form" (ngSubmit)="enviar()" novalidate>
       <!-- Nombre -->
       <div class="campo">
         <label for="nombre">Nombre completo</label>
         <input id="nombre" type="text" formControlName="nombre" autocomplete="name"
                [attr.aria-invalid]="invalido('nombre')" aria-describedby="nombre-error">
+        <!-- aria-live: el lector de pantalla lee el error cuando aparece -->
         <span id="nombre-error" class="error" aria-live="polite">
+          <!-- Solo si está mal y ya lo tocó; un mensaje según el error -->
           @if (invalido('nombre')) {
             @if (form.controls.nombre.hasError('required')) {
               El nombre es obligatorio
             } @else if (form.controls.nombre.hasError('minlength')) {
+              <!-- Dice cuántas letras lleva -->
               Mínimo 3 letras (llevas {{ form.controls.nombre.errors?.['minlength'].actualLength }})
             } @else if (form.controls.nombre.hasError('maxlength')) {
               Máximo 40 letras
@@ -33,14 +40,17 @@
         <input id="email" type="email" formControlName="email" autocomplete="email" inputmode="email"
                [attr.aria-invalid]="invalido('email')" aria-describedby="email-error">
         <span id="email-error" class="error" aria-live="polite">
+          <!-- pending: mientras espera los 800 ms del validador -->
           @if (form.controls.email.pending) {
             <span class="info">Verificando correo…</span>
           } @else if (invalido('email')) {
             @if (form.controls.email.hasError('required')) {
               El correo es obligatorio
             } @else if (form.controls.email.hasError('email')) {
+              <!-- &#64; es la @ (Angular no deja escribirla directo) -->
               Escribe un correo válido, como ana&#64;correo.com
             } @else if (form.controls.email.hasError('correoUsado')) {
+              <!-- Error del validador correoDisponible -->
               Ese correo ya está registrado
             }
           }
@@ -57,12 +67,14 @@
             @if (form.controls.telefono.hasError('required')) {
               El teléfono es obligatorio
             } @else if (form.controls.telefono.hasError('pattern')) {
+              <!-- pattern: no cumple la forma de 10 dígitos -->
               Deben ser 10 dígitos, sin espacios ni guiones
             }
           }
         </span>
       </div>
 
+      <!-- Fila: edad y rol -->
       <div class="fila-campos">
         <!-- Edad -->
         <div class="campo">
@@ -82,7 +94,7 @@
           </span>
         </div>
 
-        <!-- Rol -->
+        <!-- Rol: propietario o comprador (solo uno) -->
         <fieldset class="campo opciones">
           <legend class="rotulo">Quiero</legend>
           <label class="casilla"><input type="radio" formControlName="rol" value="propietario"> Publicar mi inmueble</label>
@@ -95,6 +107,7 @@
         <label for="clave">Contraseña</label>
         <input id="clave" type="password" formControlName="clave" autocomplete="new-password"
                [attr.aria-invalid]="invalido('clave')" aria-describedby="clave-ayuda clave-error">
+        <!-- Ayuda fija debajo del campo -->
         <span id="clave-ayuda" class="ayuda">Mínimo 8 caracteres, con una mayúscula y un número.</span>
         <span id="clave-error" class="error" aria-live="polite">
           @if (invalido('clave')) {
@@ -103,6 +116,7 @@
             } @else if (form.controls.clave.hasError('minlength')) {
               Mínimo 8 caracteres
             } @else if (form.controls.clave.hasError('claveSegura')) {
+              <!-- Dice exactamente qué le falta -->
               Falta:
               @if (form.controls.clave.errors?.['claveSegura'].faltaMayuscula) { una mayúscula }
               @if (form.controls.clave.errors?.['claveSegura'].faltaNumero) { un número }
@@ -114,6 +128,7 @@
       <!-- Confirmar (validador de grupo coinciden) -->
       <div class="campo">
         <label for="confirmar">Confirmar contraseña</label>
+        <!-- no-coincide: pone el borde rojo si las contraseñas son distintas -->
         <input id="confirmar" type="password" formControlName="confirmar" autocomplete="new-password"
                [class.no-coincide]="form.hasError('noCoinciden')"
                [attr.aria-invalid]="invalido('confirmar') || noCoinciden()" aria-describedby="confirmar-error">
@@ -138,12 +153,14 @@
       </div>
 
       <!-- La rúbrica pide el botón deshabilitado mientras el formulario sea inválido -->
+      <!-- También se desactiva mientras verifica el correo (pending) o mientras crea la cuenta -->
       <button type="submit" class="boton boton-naranja boton-ancho"
               [disabled]="form.invalid || form.pending || enviando()">
         {{ enviando() ? 'Creando cuenta...' : 'Crear cuenta' }}
       </button>
     </form>
 
+    <!-- Enlace al login -->
     <p class="cambio">¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a></p>
   </div>
 </section>
