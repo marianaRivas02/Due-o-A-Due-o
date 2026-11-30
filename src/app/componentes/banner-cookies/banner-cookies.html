@@ -1,14 +1,22 @@
+<!-- Solo se muestra si el usuario todavía no ha aceptado ni rechazado las cookies -->
 @if (cookies.consentimiento() === null) {
+  <!-- Caja del aviso; role y aria-labelledby son para los lectores de pantalla -->
   <section class="banner" role="region" aria-labelledby="cookies-titulo">
+    <!-- Texto del aviso: título y explicación -->
     <div>
+      <!-- Título; su id lo usa aria-labelledby para nombrar la sección -->
       <h2 id="cookies-titulo">Usamos cookies </h2>
+      <!-- Explica para qué se usan las cookies y dónde se pueden borrar -->
       <p>
         Guardamos tu filtro favorito y, si lo pides, tu correo para iniciar sesión más rápido.
         Puedes borrarlas cuando quieras desde <a routerLink="/mi-cuenta">Mi Cuenta</a>.
       </p>
     </div>
+    <!-- Botones para responder el aviso -->
     <div class="botones">
+      <!-- Rechazar: guarda "rechazado" y borra las cookies de preferencias -->
       <button type="button" class="boton boton-claro" (click)="cookies.rechazar()">Rechazar</button>
+      <!-- Aceptar: guarda "aceptado"; desde ahí se pueden guardar las preferencias -->
       <button type="button" class="boton boton-naranja" (click)="cookies.aceptar()">Aceptar</button>
     </div>
   </section>

@@ -1,7 +1,12 @@
+<!-- Fila de botones de filtro; role y aria-label la nombran como un grupo para lectores de pantalla -->
 <div class="filtros" role="group" aria-label="Filtrar propiedades">
+  <!-- Crea un botón por cada opción de la lista "opciones" (está en filtros.ts) -->
   @for (opcion of opciones; track opcion.valor) {
+    <!-- class.activo pinta de azul el filtro elegido; aria-pressed dice si está presionado;
+         al hacer clic, cambio.emit avisa a la página cuál filtro se eligió -->
     <button type="button" class="chip" [class.activo]="opcion.valor === seleccionado()"
             [attr.aria-pressed]="opcion.valor === seleccionado()" (click)="cambio.emit(opcion.valor)">
+      <!-- Texto del botón, por ejemplo "Ventas" -->
       {{ opcion.texto }}
     </button>
   }

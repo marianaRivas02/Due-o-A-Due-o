@@ -1,37 +1,58 @@
+<!-- Cabecera de la página; <header> es HTML semántico -->
 <header class="navbar">
+  <!-- Fila con el logo, el botón ☰ y el menú -->
   <div class="contenedor barra">
+    <!-- Logo: lleva al inicio y cierra el menú en celular -->
     <a routerLink="/" class="marca" (click)="cerrarMenu()" aria-label="Dueño a Dueño, ir al inicio">
+      <!-- Cuadrito naranja con el ícono de la casa -->
       <span class="marca-icono"><app-icono nombre="logo" [tamano]="18" /></span>
+      <!-- Nombre de la página; "a Dueño" en naranja -->
       <span>Dueño <span class="naranja">a Dueño</span></span>
     </a>
 
+    <!-- Botón  (solo en tableta y celular): abre o cierra el menú;
+         aria-expanded dice si está abierto y aria-controls qué menú controla -->
     <button type="button" class="hamburguesa" (click)="alternarMenu()"
             [attr.aria-expanded]="menuAbierto()" aria-controls="menu-principal"
             [attr.aria-label]="menuAbierto() ? 'Cerrar menú' : 'Abrir menú'">
+      <!-- Muestra una X si el menú está abierto, o ☰ si está cerrado -->
       <app-icono [nombre]="menuAbierto() ? 'cerrar' : 'menu'" [tamano]="24" />
     </button>
 
+    <!-- Menú principal; con la clase "abierto" aparece en el celular -->
     <nav id="menu-principal" class="menu" [class.abierto]="menuAbierto()" aria-label="Menú principal">
+      <!-- Lista de enlaces -->
       <ul class="enlaces">
+        <!-- Crea un enlace por cada elemento de la lista "enlaces" (está en navbar.ts) -->
         @for (enlace of enlaces; track enlace.ruta) {
           <li>
+            <!-- routerLinkActive pinta de naranja la página actual;
+                 exact solo para Inicio, para que no quede marcado en todas las páginas;
+                 al tocarlo se cierra el menú en celular -->
             <a [routerLink]="enlace.ruta" routerLinkActive="activo" ariaCurrentWhenActive="page"
                [routerLinkActiveOptions]="{ exact: enlace.ruta === '/' }" (click)="cerrarMenu()">
+              <!-- Texto del enlace, por ejemplo "Buscar" -->
               {{ enlace.texto }}
             </a>
           </li>
         }
       </ul>
 
+      <!-- Zona derecha: cambia si hay sesión o no -->
       <div class="acciones">
+        <!-- Si hay sesión, la guarda en "sesion" para usarla adentro -->
         @if (auth.sesion(); as sesion) {
+          <!-- Muestra solo el primer nombre -->
           <span class="saludo">Hola, {{ sesion.nombre.split(' ')[0] }}</span>
+          <!-- Botón para cerrar sesión -->
           <button type="button" class="enlace-sesion" (click)="cerrarSesion()">
             <app-icono nombre="salir" [tamano]="16" /> Salir
           </button>
         } @else {
+          <!-- Si no hay sesión, enlace para ir al login -->
           <a routerLink="/login" class="enlace-sesion" (click)="cerrarMenu()">Ingresar</a>
         }
+        <!-- Botón naranja que lleva a Publicar (protegido por el guard) -->
         <a routerLink="/publicar" class="boton boton-naranja publicar" (click)="cerrarMenu()">Publicar propiedad</a>
       </div>
     </nav>

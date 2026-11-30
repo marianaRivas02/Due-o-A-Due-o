@@ -1,38 +1,43 @@
+/* Fila que contiene todos los botones de filtro */
 .filtros {
-  display: flex;
-  gap: 0.6rem;
-  overflow-x: auto; /* en celular se desliza de lado dentro de su caja */
-  padding: 0.3rem 0.2rem;
-  scrollbar-width: none;
+  display: flex;                 /* botones uno al lado del otro */
+  gap: 0.6rem;                   /* espacio entre cada botón */
+  overflow-x: auto;              /* en celular la fila se desliza de lado, sin mover la página */
+  padding: 0.3rem 0.2rem;        /* espacio por dentro para que no se corte la sombra */
+  scrollbar-width: none;         /* oculta la barra de desplazamiento */
 }
 
+/* Cada botón de filtro (forma de pastilla) */
 .chip {
-  flex: none;
-  min-height: 34px;
-  padding: 0.3rem 0.95rem;
-  border: 1px solid var(--borde);
-  border-radius: var(--radio-pill);
-  background: var(--superficie);
-  color: #4b5563;
-  font-size: 0.82rem;
-  font-weight: 500;
-  box-shadow: var(--sombra);
-  cursor: pointer;
-  transition: background-color 0.15s, color 0.15s;
+  flex: none;                    /* el botón no se encoge si falta espacio */
+  min-height: 34px;              /* altura mínima, fácil de tocar */
+  padding: 0.3rem 0.95rem;       /* espacio por dentro: poco arriba/abajo, más a los lados */
+  border: 1px solid var(--borde); /* borde gris clarito */
+  border-radius: var(--radio-pill); /* puntas completamente redondas */
+  background: var(--superficie); /* fondo blanco */
+  color: #4b5563;                /* texto gris oscuro */
+  font-size: 0.82rem;            /* letra un poco pequeña */
+  font-weight: 500;              /* letra medio gruesa */
+  box-shadow: var(--sombra);     /* sombra suave */
+  cursor: pointer;               /* muestra la manito al pasar el mouse */
+  transition: background-color 0.15s, color 0.15s; /* el cambio de color es suave */
 }
 
+/* Al pasar el mouse por encima: borde azul */
 .chip:hover {
   border-color: var(--azul-claro);
 }
 
+/* Filtro seleccionado: fondo azul y letra blanca */
 .chip.activo {
-  background: var(--azul-claro);
-  border-color: var(--azul-claro);
-  color: #fff;
-  font-weight: 600;
+  background: var(--azul-claro); /* fondo azul */
+  border-color: var(--azul-claro); /* borde del mismo azul */
+  color: #fff;                   /* letra blanca */
+  font-weight: 600;              /* letra más gruesa */
 }
 
+/* Cuando se llega al botón con la tecla Tab: contorno azul (accesibilidad) */
 .chip:focus-visible {
-  outline: 3px solid var(--azul-claro);
-  outline-offset: 2px;
+  outline: 3px solid var(--azul-claro); /* contorno azul de 3px */
+  outline-offset: 2px;           /* separado 2px del botón */
 }

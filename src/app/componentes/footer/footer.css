@@ -1,68 +1,79 @@
+/* Pie de página completo */
 .footer {
-  background: var(--azul-noche);
-  color: #fff;
-  margin-top: var(--espacio-xl);
+  background: var(--azul-noche); /* fondo azul muy oscuro, igual que el navbar */
+  color: #fff;                   /* texto blanco */
+  margin-top: var(--espacio-xl); /* espacio grande para separarlo del contenido */
 }
 
+/* Franja "¿Listo para publicar?" con el botón */
 .cta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--espacio-l);
-  padding-block: var(--espacio-l);
+  display: flex;                  /* texto y botón uno al lado del otro */
+  align-items: center;            /* alineados verticalmente al centro */
+  justify-content: space-between; /* texto a la izquierda y botón a la derecha */
+  gap: var(--espacio-l);          /* espacio mínimo entre los dos */
+  padding-block: var(--espacio-l); /* espacio arriba y abajo de la franja */
 }
 
+/* Texto pequeño "¿LISTO PARA PUBLICAR?" */
 .etiqueta {
-  color: var(--naranja);
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
+  color: var(--naranja);          /* naranja de la marca */
+  font-size: 0.8rem;              /* letra pequeña */
+  font-weight: 700;               /* negrita */
+  text-transform: uppercase;      /* todo en mayúsculas */
 }
 
+/* Título "Publícalo sin intermediarios..." */
 h2 {
-  font-size: 1.15rem;
-  font-weight: 700;
-  margin-top: 0.3rem;
+  font-size: 1.15rem;             /* un poco más grande que el texto normal */
+  font-weight: 700;               /* negrita */
+  margin-top: 0.3rem;             /* pequeño espacio arriba */
 }
 
+/* Texto "Registra tu propiedad ahora..." */
 .texto {
-  color: #aab4cc;
-  font-size: 0.8rem;
-  margin-top: 0.3rem;
+  color: #aab4cc;                 /* gris azulado, texto secundario */
+  font-size: 0.8rem;              /* letra pequeña */
+  margin-top: 0.3rem;             /* pequeño espacio arriba */
 }
 
+/* Botón "Publicar ahora" */
 .cta .boton {
-  min-width: 128px;
-  white-space: nowrap;
+  min-width: 128px;               /* ancho mínimo para que no quede muy pequeño */
+  white-space: nowrap;            /* el texto no se parte en dos líneas */
 }
 
+/* Línea final con el © y los enlaces */
 .pie {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--espacio-s);
-  padding-block: var(--espacio-m);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  color: #aab4cc;
-  font-size: 0.8rem;
+  display: flex;                  /* © y enlaces uno al lado del otro */
+  flex-wrap: wrap;                /* si no caben, bajan a otra línea */
+  justify-content: space-between; /* © a la izquierda y enlaces a la derecha */
+  gap: var(--espacio-s);          /* espacio entre los dos grupos */
+  padding-block: var(--espacio-m); /* espacio arriba y abajo */
+  border-top: 1px solid rgba(255, 255, 255, 0.08); /* línea muy suave de separación */
+  color: #aab4cc;                 /* gris azulado */
+  font-size: 0.8rem;              /* letra pequeña */
 }
 
+/* Grupo de enlaces: Cómo funciona, Planes, Contacto */
 .pie nav {
-  display: flex;
-  gap: var(--espacio-m);
+  display: flex;                  /* enlaces en fila */
+  gap: var(--espacio-m);          /* espacio entre enlaces */
 }
 
+/* Enlaces sin subrayado */
 .pie a {
   text-decoration: none;
 }
 
+/* Al pasar el mouse, el enlace se pone naranja */
 .pie a:hover {
   color: var(--naranja);
 }
 
+/* Celular: pantallas de 640px o menos */
 @media (max-width: 640px) {
   .cta {
-    flex-direction: column;
-    align-items: stretch;
+    flex-direction: column;       /* texto arriba y botón abajo */
+    align-items: stretch;         /* el botón ocupa todo el ancho */
   }
 }

@@ -1,121 +1,136 @@
+/* La etiqueta <app-tarjeta-propiedad> ocupa su propio bloque */
 :host {
   display: block;
 }
 
+/* Tarjeta completa */
 .tarjeta {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  background: var(--superficie);
-  border-radius: var(--radio-m);
-  box-shadow: var(--sombra);
-  overflow: hidden;
-  transition: transform 0.2s, box-shadow 0.2s;
+  height: 100%;                    /* todas las tarjetas de una fila miden lo mismo de alto */
+  display: flex;                   /* imagen y cuerpo uno debajo del otro */
+  flex-direction: column;          /* en columna */
+  background: var(--superficie);   /* fondo blanco */
+  border-radius: var(--radio-m);   /* esquinas redondeadas */
+  box-shadow: var(--sombra);       /* sombra suave */
+  overflow: hidden;                /* recorta la foto para que respete las esquinas redondeadas */
+  transition: transform 0.2s, box-shadow 0.2s; /* movimiento y sombra suaves al pasar el mouse */
 }
 
+/* Al pasar el mouse, la tarjeta sube un poco y la sombra crece */
 .tarjeta:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--sombra-alta);
+  transform: translateY(-3px);     /* sube 3px */
+  box-shadow: var(--sombra-alta);  /* sombra más fuerte */
 }
 
+/* Recuadro de arriba donde va la foto (o la casita si no hay foto) */
 .imagen {
-  position: relative;
-  display: grid;
-  place-items: center;
-  height: 116px;
-  background: var(--azul-marca);
-  color: rgba(255, 255, 255, 0.32);
+  position: relative;              /* para ubicar encima la etiqueta y la distancia */
+  display: grid;                   /* para centrar la casita */
+  place-items: center;             /* casita en el centro */
+  height: 116px;                   /* alto del recuadro */
+  background: var(--azul-marca);   /* fondo azul cuando no hay foto */
+  color: rgba(255, 255, 255, 0.32); /* casita blanca casi transparente */
 }
 
+/* Foto de portada */
 .portada {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* llena el recuadro sin deformar la foto */
+  position: absolute;              /* se pone encima del fondo azul */
+  inset: 0;                        /* pegada a los 4 bordes del recuadro */
+  width: 100%;                     /* todo el ancho */
+  height: 100%;                    /* todo el alto */
+  object-fit: cover;               /* llena el recuadro sin deformar la foto */
 }
 
+/* Etiqueta "ARRIENDO" o "VENTA" arriba a la izquierda */
 .badge {
-  z-index: 1;
-  position: absolute;
-  top: var(--espacio-m);
-  left: var(--espacio-m);
-  padding: 0.15rem 0.45rem;
-  border-radius: 3px;
-  background: var(--verde);
-  color: #fff;
-  font-size: 0.62rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+  z-index: 1;                      /* queda encima de la foto */
+  position: absolute;              /* ubicada sobre el recuadro */
+  top: var(--espacio-m);           /* separada del borde de arriba */
+  left: var(--espacio-m);          /* separada del borde izquierdo */
+  padding: 0.15rem 0.45rem;        /* espacio por dentro */
+  border-radius: 3px;              /* esquinas un poquito redondeadas */
+  background: var(--verde);        /* verde para arriendo */
+  color: #fff;                     /* texto blanco */
+  font-size: 0.62rem;              /* letra muy pequeña */
+  font-weight: 700;                /* negrita */
+  text-transform: uppercase;       /* en mayúsculas */
+  letter-spacing: 0.03em;          /* letras un poco separadas */
 }
 
+/* Si es venta, la etiqueta es azul */
 .badge.venta {
   background: var(--azul-claro);
 }
 
+/* Distancia "a 1.2 km" abajo a la derecha (solo en Buscar con ubicación) */
 .distancia {
-  z-index: 1;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
-  position: absolute;
-  right: var(--espacio-m);
-  bottom: var(--espacio-s);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.2rem;
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: 600;
+  z-index: 1;                      /* queda encima de la foto */
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); /* sombra en el texto para que se lea sobre la foto */
+  position: absolute;              /* ubicada sobre el recuadro */
+  right: var(--espacio-m);         /* separada del borde derecho */
+  bottom: var(--espacio-s);        /* separada del borde de abajo */
+  display: inline-flex;            /* ícono y texto en línea */
+  align-items: center;             /* centrados verticalmente */
+  gap: 0.2rem;                     /* espacio entre ícono y texto */
+  color: #fff;                     /* texto blanco */
+  font-size: 0.75rem;              /* letra pequeña */
+  font-weight: 600;                /* semi-negrita */
 }
 
+/* Parte blanca de abajo con los datos */
 .cuerpo {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  padding: var(--espacio-m);
+  flex: 1;                         /* ocupa todo el alto que sobra */
+  display: flex;                   /* elementos uno debajo del otro */
+  flex-direction: column;          /* en columna */
+  gap: 0.3rem;                     /* espacio entre elementos */
+  padding: var(--espacio-m);       /* espacio por dentro */
 }
 
+/* Precio en recuadro naranja */
 .precio {
-  align-self: flex-start;
-  padding: 0.3rem 0.7rem;
-  border-radius: var(--radio-s);
-  background: var(--naranja);
-  color: #fff;
-  font-weight: 700;
-  font-size: 0.95rem;
-  margin-bottom: 0.4rem;
+  align-self: flex-start;          /* solo mide lo que ocupa el texto, no todo el ancho */
+  padding: 0.3rem 0.7rem;          /* espacio por dentro */
+  border-radius: var(--radio-s);   /* esquinas redondeadas */
+  background: var(--naranja);      /* fondo naranja */
+  color: #fff;                     /* texto blanco */
+  font-weight: 700;                /* negrita */
+  font-size: 0.95rem;              /* tamaño un poco menor al normal */
+  margin-bottom: 0.4rem;           /* espacio debajo */
 }
 
+/* Título de la propiedad */
 h3 {
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 1rem;                 /* tamaño normal */
+  font-weight: 600;                /* semi-negrita */
 }
 
+/* Barrio y ciudad */
 .ubicacion {
-  color: var(--texto-suave);
-  font-size: 0.78rem;
+  color: var(--texto-suave);       /* gris */
+  font-size: 0.78rem;              /* letra pequeña */
 }
 
+/* Fila de datos: dormitorios, baños y área */
 .datos {
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  gap: var(--espacio-s);
-  margin: var(--espacio-s) 0 var(--espacio-m);
-  padding: var(--espacio-m) 0 0;
-  border-top: 1px solid var(--borde);
-  color: var(--texto-suave);
-  font-size: 0.78rem;
+  list-style: none;                /* sin puntos de lista */
+  display: flex;                   /* datos en fila */
+  justify-content: space-between;  /* repartidos de lado a lado */
+  gap: var(--espacio-s);           /* espacio entre datos */
+  margin: var(--espacio-s) 0 var(--espacio-m); /* espacio arriba y abajo */
+  padding: var(--espacio-m) 0 0;   /* espacio arriba, debajo de la línea */
+  border-top: 1px solid var(--borde); /* línea gris de separación */
+  color: var(--texto-suave);       /* gris */
+  font-size: 0.78rem;              /* letra pequeña */
 }
 
+/* Cada dato: ícono + texto */
 .datos li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
+  display: inline-flex;            /* ícono y texto en línea */
+  align-items: center;             /* centrados verticalmente */
+  gap: 0.3rem;                     /* espacio entre ícono y texto */
 }
 
+/* Botón "Ver detalle" */
 .boton {
-  margin-top: auto;
-  min-height: 40px;
+  margin-top: auto;                /* lo empuja al fondo de la tarjeta, alineado en todas */
+  min-height: 40px;                /* altura mínima */
 }

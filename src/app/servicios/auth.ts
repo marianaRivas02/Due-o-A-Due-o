@@ -4,7 +4,7 @@ import { COOKIES, Cookies } from './cookies';
 
 const CLAVE_USUARIOS = 'dad-usuarios';
 const CLAVE_SESION = 'dad-sesion';
-const DIAS_RECORDAR = 30;
+const DIAS_RECORDAR = 30;//la cookie de recordar el correo dura 30 dias 
 
 /**
  * Servicio de registro, inicio y cierre de sesión.
@@ -13,7 +13,7 @@ const DIAS_RECORDAR = 30;
  */
 @Injectable({ providedIn: 'root' })
 export class Auth {
-  private readonly cookies = inject(Cookies);
+  private readonly cookies = inject(Cookies);//le pide a angular el servicio de cookies 
 
   readonly sesion = signal<Sesion | null>(this.leerSesion());
   readonly estaAutenticado = computed(() => this.sesion() !== null);

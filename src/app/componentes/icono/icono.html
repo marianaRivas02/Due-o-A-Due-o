@@ -1,6 +1,10 @@
+<!-- Lienzo SVG: el tamaño viene del input "tamano"; viewBox es la cuadrícula de 24x24 del dibujo;
+     currentColor toma el color del texto; aria-hidden lo oculta a lectores de pantalla porque es decorativo -->
 <svg [attr.width]="tamano()" [attr.height]="tamano()" viewBox="0 0 24 24" fill="none" stroke="currentColor"
      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <!-- Según el input "nombre", dibuja solo el ícono que coincide -->
   @switch (nombre()) {
+    <!-- Cada @case es un ícono, hecho con líneas (path), círculos (circle) y rectángulos (rect) -->
     @case ('logo') {
       <path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 9.5V20h13V9.5" /><path d="M9.5 14.5 12 17l3-3.5" />
     }

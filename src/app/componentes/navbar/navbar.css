@@ -1,162 +1,184 @@
+/* Barra de navegación completa */
 .navbar {
-  background: var(--azul-noche);
-  color: #fff;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  position: sticky;
-  top: 0;
-  z-index: 50;
+  background: var(--azul-noche);               /* fondo azul muy oscuro */
+  color: #fff;                                 /* texto blanco */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08); /* línea muy suave abajo */
+  position: sticky;                            /* se queda pegada arriba al hacer scroll */
+  top: 0;                                      /* pegada justo en el borde de arriba */
+  z-index: 50;                                 /* queda encima del contenido */
 }
 
+/* Fila de adentro: logo, menú y acciones */
 .barra {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--espacio-m);
-  min-height: 64px;
+  display: flex;                               /* todo en una fila */
+  align-items: center;                         /* centrado vertical */
+  justify-content: space-between;              /* logo a la izquierda y lo demás a la derecha */
+  gap: var(--espacio-m);                       /* espacio entre zonas */
+  min-height: 64px;                            /* alto mínimo de la barra */
 }
 
+/* Logo: cuadrito con la casa + texto "Dueño a Dueño" */
 .marca {
-  display: flex;
-  align-items: center;
-  gap: var(--espacio-s);
-  font-weight: 800;
-  font-size: 1.15rem;
-  text-decoration: none;
-  white-space: nowrap;
+  display: flex;                               /* ícono y texto en fila */
+  align-items: center;                         /* centrados verticalmente */
+  gap: var(--espacio-s);                       /* espacio entre ícono y texto */
+  font-weight: 800;                            /* letra muy gruesa */
+  font-size: 1.15rem;                          /* un poco más grande */
+  text-decoration: none;                       /* sin subrayado */
+  white-space: nowrap;                         /* el nombre no se parte en dos líneas */
 }
 
+/* Cuadrito naranja con la casita */
 .marca-icono {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: var(--radio-s);
-  background: var(--naranja);
+  display: grid;                               /* para centrar el ícono */
+  place-items: center;                         /* ícono justo en el centro */
+  width: 30px;                                 /* ancho del cuadro */
+  height: 30px;                                /* alto del cuadro */
+  border-radius: var(--radio-s);               /* esquinas un poco redondeadas */
+  background: var(--naranja);                  /* fondo naranja */
 }
 
+/* Palabras "a Dueño" en naranja */
 .naranja {
   color: var(--naranja);
 }
 
+/* Grupo de enlaces + acciones */
 .menu {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--espacio-m);
+  flex: 1;                                     /* ocupa todo el espacio que sobra */
+  display: flex;                               /* enlaces y acciones en fila */
+  align-items: center;                         /* centrados verticalmente */
+  justify-content: space-between;              /* enlaces al centro y acciones a la derecha */
+  gap: var(--espacio-m);                       /* espacio entre los dos grupos */
 }
 
+/* Lista de enlaces: Inicio, Buscar, Publicar... */
 .enlaces {
-  list-style: none;
-  margin: 0 auto;
-  padding: 0;
-  display: flex;
-  gap: var(--espacio-s);
+  list-style: none;                            /* sin puntos de lista */
+  margin: 0 auto;                              /* centra la lista */
+  padding: 0;                                  /* sin espacio por dentro */
+  display: flex;                               /* enlaces en fila */
+  gap: var(--espacio-s);                       /* espacio entre enlaces */
 }
 
+/* Cada enlace con forma de botoncito */
 .enlaces a {
-  display: block;
-  padding: 0.45rem 0.85rem;
-  border-radius: var(--radio-s);
-  background: rgba(255, 255, 255, 0.08);
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.15s;
+  display: block;                              /* ocupa todo su espacio, fácil de hacer clic */
+  padding: 0.45rem 0.85rem;                    /* espacio por dentro */
+  border-radius: var(--radio-s);               /* esquinas redondeadas */
+  background: rgba(255, 255, 255, 0.08);       /* fondo blanco casi transparente */
+  font-size: 0.85rem;                          /* letra pequeña */
+  font-weight: 600;                            /* letra gruesa */
+  text-decoration: none;                       /* sin subrayado */
+  transition: background-color 0.15s;          /* cambio de color suave */
 }
 
+/* Al pasar el mouse, el fondo se aclara */
 .enlaces a:hover {
   background: rgba(255, 255, 255, 0.18);
 }
 
-/* Enlace activo resaltado (routerLinkActive) */
+/* Enlace de la página actual en naranja (la clase la pone routerLinkActive) */
 .enlaces a.activo {
   background: var(--naranja);
 }
 
+/* Zona derecha: saludo, Ingresar/Salir y botón Publicar */
 .acciones {
-  display: flex;
-  align-items: center;
-  gap: var(--espacio-m);
+  display: flex;                               /* en fila */
+  align-items: center;                         /* centrados verticalmente */
+  gap: var(--espacio-m);                       /* espacio entre ellos */
 }
 
+/* Texto "Hola, Mariana" */
 .saludo {
-  font-size: 0.85rem;
-  color: #c7d0e6;
-  white-space: nowrap;
+  font-size: 0.85rem;                          /* letra pequeña */
+  color: #c7d0e6;                              /* gris claro */
+  white-space: nowrap;                         /* no se parte en dos líneas */
 }
 
+/* "Ingresar" o "Salir"; el botón Salir se ve igual que un enlace */
 .enlace-sesion {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  background: none;
-  border: 0;
-  color: #fff;
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
+  display: inline-flex;                        /* ícono y texto en línea */
+  align-items: center;                         /* centrados verticalmente */
+  gap: 0.3rem;                                 /* espacio entre ícono y texto */
+  background: none;                            /* sin fondo de botón */
+  border: 0;                                   /* sin borde de botón */
+  color: #fff;                                 /* texto blanco */
+  font-size: 0.85rem;                          /* letra pequeña */
+  font-weight: 600;                            /* letra gruesa */
+  text-decoration: none;                       /* sin subrayado */
+  cursor: pointer;                             /* manito al pasar el mouse */
 }
 
+/* Al pasar el mouse se pone naranja */
 .enlace-sesion:hover {
   color: var(--naranja);
 }
 
+/* Botón naranja "Publicar propiedad" */
 .publicar {
-  min-height: 38px;
-  padding-inline: 1.1rem;
-  white-space: nowrap;
+  min-height: 38px;                            /* altura mínima */
+  padding-inline: 1.1rem;                      /* espacio a los lados */
+  white-space: nowrap;                         /* el texto no se parte */
 }
 
+/* Botón ☰: escondido en computador */
 .hamburguesa {
-  display: none;
-  background: none;
-  border: 0;
-  color: #fff;
-  padding: var(--espacio-s);
-  cursor: pointer;
+  display: none;                               /* no se ve en pantallas grandes */
+  background: none;                            /* sin fondo */
+  border: 0;                                   /* sin borde */
+  color: #fff;                                 /* ícono blanco */
+  padding: var(--espacio-s);                   /* espacio por dentro, fácil de tocar */
+  cursor: pointer;                             /* manito al pasar el mouse */
 }
 
-/* ===== Tableta y celular: menú hamburguesa ===== */
+/* Tableta y celular (1100px o menos): menú hamburguesa */
 @media (max-width: 1100px) {
+  /* Aparece el botón ☰ */
   .hamburguesa {
     display: inline-flex;
   }
 
+  /* El menú se esconde y, al abrirse, sale debajo de la barra */
   .menu {
-    display: none;
-    position: absolute;
-    top: 64px;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    align-items: stretch;
-    padding: var(--espacio-m) var(--espacio-l) var(--espacio-l);
-    background: var(--azul-noche);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: var(--sombra-alta);
+    display: none;                             /* escondido hasta tocar ☰ */
+    position: absolute;                        /* flota sobre la página */
+    top: 64px;                                 /* justo debajo de la barra (que mide 64px) */
+    left: 0;                                   /* desde el borde izquierdo */
+    right: 0;                                  /* hasta el borde derecho */
+    flex-direction: column;                    /* elementos uno debajo del otro */
+    align-items: stretch;                      /* todo ocupa el ancho completo */
+    padding: var(--espacio-m) var(--espacio-l) var(--espacio-l); /* espacio por dentro */
+    background: var(--azul-noche);             /* fondo oscuro */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* línea suave abajo */
+    box-shadow: var(--sombra-alta);            /* sombra para que se vea flotando */
   }
 
+  /* Cuando Angular le pone la clase "abierto", el menú se muestra */
   .menu.abierto {
     display: flex;
   }
 
+  /* Enlaces en columna */
   .enlaces {
     flex-direction: column;
     margin: 0;
   }
 
+  /* Enlaces más grandes, fáciles de tocar con el dedo */
   .enlaces a {
     padding: 0.75rem 1rem;
     font-size: 0.95rem;
   }
 
+  /* Si no caben, las acciones bajan a otra línea */
   .acciones {
     flex-wrap: wrap;
     justify-content: space-between;
   }
 
+  /* Botón Publicar de todo el ancho y más alto para el dedo */
   .publicar {
     flex: 1 1 100%;
     min-height: 44px;

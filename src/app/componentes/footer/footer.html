@@ -1,18 +1,31 @@
+<!-- Pie de página; <footer> es HTML semántico -->
 <footer class="footer">
+  <!-- Franja de invitación a publicar; aria-labelledby la nombra con el título h2 -->
   <section class="contenedor cta" aria-labelledby="cta-titulo">
+    <!-- Grupo de textos a la izquierda -->
     <div>
+      <!-- Texto pequeño naranja en mayúsculas -->
       <p class="etiqueta">¿Listo para publicar?</p>
+      <!-- Título de la franja; su id lo usa aria-labelledby -->
       <h2 id="cta-titulo">Publícalo sin intermediarios y llega directo al comprador</h2>
+      <!-- Frase gris de apoyo -->
       <p class="texto">Registra tu propiedad ahora y empieza a recibir ofertas directas hoy mismo.</p>
     </div>
+    <!-- Enlace con forma de botón que lleva a Publicar sin recargar la página -->
     <a routerLink="/publicar" class="boton boton-naranja">Publicar ahora</a>
   </section>
 
+  <!-- Línea final: año a la izquierda y enlaces a la derecha -->
   <div class="contenedor pie">
+    <!-- anio viene de footer.ts y siempre muestra el año actual -->
     <p>© {{ anio }} Dueño a Dueño · Manizales, Caldas</p>
+    <!-- Grupo de enlaces; aria-label lo distingue del menú de arriba -->
     <nav aria-label="Enlaces del pie de página">
+      <!-- Lleva a la página Informativo -->
       <a routerLink="/informativo">Cómo funciona</a>
+      <!-- Lleva a Informativo y baja directo a la sección con id="planes" -->
       <a routerLink="/informativo" fragment="planes">Planes</a>
+      <!-- Lleva a la página Soporte -->
       <a routerLink="/soporte">Contacto</a>
     </nav>
   </div>

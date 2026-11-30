@@ -1,51 +1,57 @@
+/* Aviso de cookies: caja blanca que flota abajo de la pantalla */
 .banner {
-  position: fixed;
-  left: var(--espacio-m);
-  right: var(--espacio-m);
-  bottom: var(--espacio-m);
-  z-index: 100;
-  max-width: 760px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  gap: var(--espacio-l);
-  padding: var(--espacio-m) var(--espacio-l);
-  background: var(--superficie);
-  border-radius: var(--radio-l);
-  box-shadow: 0 12px 40px rgba(10, 23, 51, 0.3);
-  border-top: 4px solid var(--naranja);
+  position: fixed;                 /* se queda pegada a la pantalla aunque hagas scroll */
+  left: var(--espacio-m);          /* separación del borde izquierdo */
+  right: var(--espacio-m);         /* separación del borde derecho */
+  bottom: var(--espacio-m);        /* separación del borde de abajo */
+  z-index: 100;                    /* queda encima de todo (el navbar tiene 50) */
+  max-width: 760px;                /* no puede ser más ancha que 760px */
+  margin: 0 auto;                  /* la centra en pantallas grandes */
+  display: flex;                   /* texto y botones uno al lado del otro */
+  align-items: center;             /* los alinea verticalmente al centro */
+  gap: var(--espacio-l);           /* espacio entre el texto y los botones */
+  padding: var(--espacio-m) var(--espacio-l); /* espacio por dentro: arriba/abajo y a los lados */
+  background: var(--superficie);   /* fondo blanco */
+  border-radius: var(--radio-l);   /* esquinas redondeadas */
+  box-shadow: 0 12px 40px rgba(10, 23, 51, 0.3); /* sombra para que se vea flotando */
+  border-top: 4px solid var(--naranja); /* línea naranja arriba (color de la marca) */
 }
 
+/* Título "Usamos cookies" */
 h2 {
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: 1rem;                 /* tamaño normal */
+  font-weight: 700;                /* en negrita */
 }
 
+/* Texto que explica para qué son las cookies */
 p {
-  color: var(--texto-suave);
-  font-size: 0.85rem;
-  margin-top: 0.2rem;
+  color: var(--texto-suave);       /* color gris */
+  font-size: 0.85rem;              /* un poco más pequeño */
+  margin-top: 0.2rem;              /* pequeño espacio debajo del título */
 }
 
+/* Enlace "Mi Cuenta" dentro del texto */
 p a {
-  color: var(--azul-claro);
-  font-weight: 600;
+  color: var(--azul-claro);        /* azul, para que se note que es un enlace */
+  font-weight: 600;                /* semi-negrita */
 }
 
+/* Grupo de botones Rechazar y Aceptar */
 .botones {
-  display: flex;
-  gap: var(--espacio-s);
-  flex: none;
+  display: flex;                   /* los dos botones uno al lado del otro */
+  gap: var(--espacio-s);           /* espacio pequeño entre ellos */
+  flex: none;                      /* no se encogen si el texto es largo */
 }
 
+/* Celular: pantallas de 640px o menos */
 @media (max-width: 640px) {
   .banner {
-    flex-direction: column;
-    align-items: stretch;
-    gap: var(--espacio-m);
+    flex-direction: column;        /* texto arriba y botones abajo */
+    align-items: stretch;          /* todo ocupa el ancho completo */
+    gap: var(--espacio-m);         /* espacio entre el texto y los botones */
   }
 
   .botones .boton {
-    flex: 1;
+    flex: 1;                       /* cada botón ocupa la mitad: grandes para el dedo */
   }
 }

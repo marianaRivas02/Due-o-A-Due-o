@@ -1,29 +1,47 @@
+<!-- Guarda la propiedad en "p" para escribir menos (p.titulo en vez de propiedad().titulo) -->
 @let p = propiedad();
+<!-- Tarjeta; <article> es HTML semántico; aria-labelledby la nombra con el título h3 -->
 <article class="tarjeta" [attr.aria-labelledby]="'titulo-' + p.id">
+  <!-- Recuadro de arriba: foto o casita, etiqueta y distancia -->
   <div class="imagen">
+    <!-- Etiqueta "arriendo" o "venta"; si es venta recibe la clase venta y se pinta azul -->
     <span class="badge" [class.venta]="p.operacion === 'venta'">{{ p.operacion }}</span>
+    <!-- Si la propiedad tiene fotos, muestra la primera (portada) -->
     @if (p.fotos.length > 0) {
+      <!-- alt describe la foto para lectores de pantalla; loading="lazy" la carga solo cuando aparece en pantalla -->
       <img [src]="p.fotos[0]" [alt]="'Foto de ' + p.titulo" class="portada" loading="lazy">
     } @else {
+      <!-- Si no tiene fotos, muestra el ícono de la casa -->
       <app-icono nombre="casa" [tamano]="52" />
     }
+    <!-- Solo en Buscar con ubicación: muestra la distancia con un decimal -->
     @if (distanciaKm() !== null) {
       <span class="distancia"><app-icono nombre="ubicacion" [tamano]="14" /> a {{ distanciaKm()!.toFixed(1) }} km</span>
     }
   </div>
 
+  <!-- Parte blanca de abajo con los datos -->
   <div class="cuerpo">
+    <!-- Precio con el pipe "precio": $2.400.000/mes si es arriendo o $1.200.000.000 si es venta -->
     <p class="precio">{{ p.precio | precio: p.operacion }}</p>
+    <!-- Título; su id lo usa aria-labelledby de la tarjeta -->
     <h3 [id]="'titulo-' + p.id">{{ p.titulo }}</h3>
+    <!-- Barrio, ciudad y departamento -->
     <p class="ubicacion">{{ p.barrio }} - {{ p.ciudad }}, {{ p.departamento }}</p>
 
+    <!-- Lista de características; aria-label la nombra para lectores de pantalla -->
     <ul class="datos" aria-label="Características">
+      <!-- Dormitorios -->
       <li><app-icono nombre="cama" [tamano]="16" /> {{ p.habitaciones }} Dorm.</li>
+      <!-- Baños -->
       <li><app-icono nombre="bano" [tamano]="16" /> {{ p.banos }} Baños</li>
+      <!-- Área en metros cuadrados -->
       <li><app-icono nombre="area" [tamano]="16" /> {{ p.area }} m²</li>
     </ul>
 
+    <!-- Enlace al detalle, por ejemplo /propiedad/2, sin recargar la página -->
     <a [routerLink]="['/propiedad', p.id]" class="boton boton-oscuro boton-ancho">
+      <!-- "de ..." solo lo escucha el lector de pantalla, para saber de cuál propiedad es el botón -->
       Ver detalle<span class="solo-lector"> de {{ p.titulo }}</span>
     </a>
   </div>
